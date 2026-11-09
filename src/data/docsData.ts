@@ -33,16 +33,19 @@ npm run tauri dev
 
 ---
 
-## 2. Chrome Companion Extension Setup
+## 2. Chrome Extension & Browser Reflection
 
-Browser tab tracking uses Chrome's secure **Native Messaging API** (stdio pipes) instead of local network sockets.
+The LifeMirror Chrome extension operates in **dual modes**:
+- **Standalone In-Browser Mode**: Works immediately out-of-the-box inside Chrome without requiring the desktop application. Includes a dedicated **Chrome Side Panel** featuring a 24-hour focus rhythm heat-strip, top domain breakdown with animated progress bars, automated page descriptions (\`<meta name="description">\`), smart auto-tags (\`💻 Dev\`, \`📚 Docs\`, \`🎬 Media\`), and a 1-click easy revise popover.
+- **Desktop Sync Mode**: Automatically syncs active web browsing sessions, page descriptions, and category tags directly into the local LifeMirror Desktop application via Chrome's secure **Native Messaging API** (stdio pipes).
 
+### Installation Options
 - **Official Web Store**: Install directly from the [Chrome Web Store](${APP_LINKS.ecosystem.chromeExtension}). Supported on Chrome, Brave, Edge, Arc, Opera, and Vivaldi.
 - **Developer / Unpacked Mode**:
   1. Open Chrome and navigate to \`chrome://extensions/\`.
   2. Enable **Developer Mode** (top right toggle).
   3. Click **Load unpacked** and select \`companion-extension/\`.
-  4. Run \`npm run install-host\` to register the native messaging host manifest.
+  4. (Optional for Desktop sync) Run \`npm run install-host\` to register the native messaging host manifest.
 
 ---
 

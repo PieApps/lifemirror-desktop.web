@@ -245,7 +245,7 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
             </div>
           </div>
           <p className="text-[var(--text-muted)] text-xs sm:text-sm leading-relaxed">
-            The companion extension is distributed via the <a href={APP_LINKS.ecosystem.chromeExtension} target="_blank" rel="noopener noreferrer" className="text-amber-600 dark:text-amber-400 underline hover:text-[var(--text-primary)]">Chrome Web Store</a> and does not inject remote scripts, read web page DOM contents, or transmit browsing history to external endpoints.
+            The companion extension is distributed via the <a href={APP_LINKS.ecosystem.chromeExtension} target="_blank" rel="noopener noreferrer" className="text-amber-600 dark:text-amber-400 underline hover:text-[var(--text-primary)]">Chrome Web Store</a> and operates 100% on-device (rolling 48-hour local storage with auto-pruning). It only extracts high-level page descriptions (<code className="text-amber-500">&lt;meta name="description"&gt;</code>) and never captures form inputs, passwords, or transmits browsing history to external endpoints.
           </p>
         </div>
       )

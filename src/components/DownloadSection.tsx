@@ -200,7 +200,7 @@ export const DownloadSection: React.FC = () => {
               </div>
               <h4 className="text-xl font-bold text-[var(--text-primary)] mb-2">Companion Browser Extension</h4>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed mb-4">
-                Enables tab & active webpage domain monitoring via secure native stdio pipes. Zero open network ports, zero localhost listeners, zero telemetry.
+                Standalone in-browser focus reflection (Chrome Side Panel, hourly rhythm, smart auto-tags, meta descriptions) + native stdio pipe sync to LifeMirror Desktop. 100% on-device, zero telemetry.
               </p>
               <div className="text-[11px] font-mono text-[var(--text-muted)] mb-6 flex flex-wrap gap-1.5">
                 <span className="px-2 py-0.5 rounded bg-[var(--bg-glass)] border border-[var(--border-glass)]">Chrome</span>
