@@ -19,7 +19,7 @@ export const FaqSection: React.FC = () => {
     {
       category: 'Setup',
       question: 'Do I need Ollama or local AI to use LifeMirror Desktop?',
-      answer: 'No. LifeMirror Desktop works 100% standalone out of the box. Continuous OS focus tracking, serpentine S-Curve timeline visualization, browser session grouping, manual reflection notes, system tray controls, and regex focus shields work completely without Ollama or any AI. When you do connect Ollama, LifeMirror defaults to On-Demand Mode—so AI only executes when you explicitly ask for it, keeping your system completely quiet and cool.',
+      answer: 'No. LifeMirror Desktop works 100% standalone out of the box. Continuous OS focus tracking, serpentine S-Curve timeline visualization, browser session grouping, manual reflection notes, system tray controls, and regex focus shields work completely without Ollama or any AI. When you do configure AI, you have complete choice: On-Device (Runs on your computer via Ollama, 100% offline), Online Service (Instant setup using your own API key with Groq, OpenAI, or OpenRouter), or Track without AI (Skip). All AI is strictly opt-in.',
     },
     {
       category: 'Performance',
@@ -49,7 +49,7 @@ export const FaqSection: React.FC = () => {
     {
       category: 'Privacy',
       question: 'Does any of my activity data or browser history leave my computer?',
-      answer: 'Zero bytes ever leave your machine. LifeMirror Desktop operates under a certified zero-telemetry guarantee. Your activity logs are encrypted on disk using page-level OpenSSL SQLCipher encryption (`rusqlite`). There are no external cloud servers, remote analytics hooks, or network tracking endpoints.',
+      answer: 'By default, zero bytes leave your host machine. Your activity logs are encrypted on disk using SQLCipher AES-256 with OpenSSL. If you choose to enable Cloud AI (BYOK), data transmission is strictly opt-in and gated behind an explicit Privacy & Data Impact Review with an interactive live payload preview. Even in Cloud mode, incognito sessions and excluded domains are strictly scrubbed, while passwords, keystrokes, clipboard, screen captures, and local databases are never transmitted.',
     },
     {
       category: 'Privacy',

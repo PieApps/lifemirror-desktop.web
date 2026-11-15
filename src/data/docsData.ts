@@ -144,47 +144,51 @@ $$x = (i \\pmod 2 == 0) ? \\text{width} \\times 0.875 : \\text{width} \\times 0.
 `
   },
   {
-    id: 'ollama-setup',
-    title: 'Optional Ollama Setup',
+    id: 'ai-setup',
+    title: 'AI Setup (Local or Cloud Opt-In)',
     category: 'Setup',
-    content: `# 🤖 Local AI Configuration with Ollama
+    content: `# 🤖 AI Configuration (Local-First or Cloud Opt-In)
 
-LifeMirror Desktop works 100% standalone. If you choose to enable local LLMs, LifeMirror interfaces via Ollama's HTTP API.
+LifeMirror Desktop is private by default and local-first. You have complete choice over how AI reflects on your productivity:
 
 ---
 
-## 1. Fast Setup
+## 1. Choosing Your Setup
 
-1. Install and launch [Ollama](https://ollama.com).
-2. Pull a recommended model:
-   \`\`\`bash
-   ollama pull llama3.2
-   \`\`\`
-3. In LifeMirror Desktop **Settings → Local AI**, verify endpoint (\`http://localhost:11434\`) and model (\`llama3.2\`).
+- **Option 1: Private (Runs on your computer - Ollama)**:
+  - 100% offline. Zero data ever leaves your computer.
+  - Requires ~2.0 GB–4.0 GB disk space; best on 16GB+ RAM.
+  - Direct 1-click in-app model downloader (\`llama3.2\`) on dashboard.
+- **Option 2: Faster (Online Service - Bring Your Own Key)**:
+  - 0 MB download size; runs instantly on any laptop.
+  - Presets for Groq (high-speed free tier), OpenAI (gpt-4o-mini), and OpenRouter.
+  - Gated behind the **Privacy & Data Impact Review** with interactive live payload preview.
+- **Option 3: Track without AI (Skip for now)**:
+  - Use LifeMirror purely as an offline activity tracker and focus timer.
 
 ---
 
 ## 2. Choosing Your AI Processing Mode
 
-In **Settings → Local AI**, select your preferred mode:
+In **Settings → AI Settings**, select your preferred mode:
 
 - **On-Demand (Default & Recommended)**:
   - Zero fan noise and all-day battery life.
   - Background memory sync and idle reflection forward passes are paused.
-  - Local AI runs strictly when you click **Reflect with AI** or submit chat queries.
+  - AI runs strictly when you click **Reflect with AI** or submit chat queries.
 - **Continuous Background**:
   - Runs periodic 60s memory syncs and 10min idle reflections.
   - Automatically activates a **3-minute boot grace period** after OS startup.
-  - Recommended for desktop PCs with dedicated GPUs.
+  - Automatically dormant when Cloud AI is selected to prevent unintended API billing.
 
 ---
 
-## 3. Fail-Fast Circuit Breaker
+## 3. Defense-in-Depth Privacy & Circuit Breakers
 
-If Ollama is stopped, crashed, or uninstalled:
-- The sub-second (600ms) health probe fails fast immediately.
-- The app enters complete dormancy with **zero socket hangs** and **zero background retry storms**.
-- Core tracking, encrypted journals, and S-Curve timelines continue running normally.
+- **Pre-flight Scrubbing**: Incognito sessions and blacklisted domains are permanently stripped before inference.
+- **SSRF Hardened**: Cloud endpoints enforce HTTPS and block cloud metadata (169.254.169.254) and private RFC 1918 subnets.
+- **1-Click Key Revocation**: Delete your API key from encrypted storage and revert to offline mode instantly.
+- **Fail-Fast Circuit Breaker**: If local Ollama is offline, a 600ms health probe enters dormancy with zero socket hangs or retry storms.
 `
   },
   {

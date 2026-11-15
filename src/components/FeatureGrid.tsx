@@ -25,14 +25,14 @@ export const FeatureGrid: React.FC = () => {
     },
     {
       title: 'Reflect',
-      badge: 'On-Demand AI',
+      badge: 'Local-First or Cloud AI',
       icon: Bot,
       color: 'text-cyan-400 border-cyan-500/30 bg-cyan-500/10',
       items: [
-        'On-Demand Intelligence (Default & Recommended): zero fan spin & zero background inference',
-        'Fail-fast circuit breaker: sub-second (600ms) check & complete offline dormancy',
-        'Optional Continuous Background Mode with 3-minute boot delay for GPU workstations',
-        'Encrypted local reflection journal & character-by-character offline streaming chat',
+        'On-Demand Local AI (Default): zero fan spin, offline Ollama models, & 600ms fail-fast dormancy',
+        'Optional Cloud AI (BYOK): instant 0 MB setup with Groq free tier, OpenAI, or OpenRouter',
+        'Privacy & Data Impact Review: live payload preview, SSRF hardening, & 1-click key revocation',
+        'Strict pre-flight scrubbing: incognito browsing & excluded domains are never transmitted',
       ],
     },
     {

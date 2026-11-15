@@ -65,8 +65,8 @@ LifeMirror Desktop is engineered as a 100% offline local utility. No user data, 
 2. SQLCIPHER AES-256 STORAGE & KEY SECURITY
 All database write transactions are encrypted at the page level using SQLCipher (AES-256-CBC). Data files stored on disk (activity_logs, journal_entries, settings) remain unreadable without the local master encryption key. Encryption keys never leave local device storage.
 
-3. ON-DEMAND LOCAL AI & THERMAL PRESERVATION
-AI reflections and focus summaries are computed on your device via local Ollama inference models. LifeMirror defaults to On-Demand Intelligence Mode: background forward passes are paused to prevent fan spin and battery drain, running only when explicitly summoned. If Ollama is offline, a sub-second (600ms) health probe enters total dormancy. Workstation Continuous Mode includes an automatic 3-minute boot grace period.
+3. INTELLIGENCE ENGINE & AI PRIVACY BOUNDARIES
+LifeMirror is local-first by default. AI reflections and focus summaries are computed on your device via local Ollama models with zero external network traffic. If you choose to enable Cloud AI (Bring Your Own Key with Groq, OpenAI, or OpenRouter), data transmission is strictly opt-in and gated behind an explicit Privacy & Data Impact Review with a live payload preview. In Cloud mode: incognito sessions and excluded domains are strictly scrubbed, keystrokes/passwords/clipboard/screen captures are never transmitted, background idle loops are suspended to prevent accidental billing, and API keys can be permanently deleted with 1-click key revocation. You may also track 100% offline without AI.
 
 4. NATIVE OS FOCUS & DOMAIN EXCLUSION
 The native Tauri 2.0 Rust backend captures window titles and active application process names locally at <0.01% CPU ($T=0$). Activity logs are stored exclusively in your local encrypted SQLCipher database. User-defined domain and app exclusion lists allow instant suppression of tracking for sensitive portals (banking, health, intranets).
@@ -160,35 +160,46 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
     },
     {
       id: 'ollama-llm',
-      title: '3. On-Demand Local AI & Thermal Preservation',
-      category: 'Local AI',
+      title: '3. Intelligence Engine & AI Privacy Boundaries',
+      category: 'AI Privacy',
       icon: Cpu,
-      badge: 'On-Demand Local Inference',
+      badge: 'Local-First & Opt-In Cloud',
       badgeColor: 'text-violet-600 dark:text-violet-400 border-violet-500/30 bg-violet-500/10',
       content: (
         <div className="space-y-4">
           <p className="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
-            LifeMirror Desktop works 100% standalone. When local AI is configured via Ollama, LifeMirror operates by default in <strong className="text-[var(--text-primary)]">On-Demand Intelligence Mode</strong> to eliminate laptop fan spin and preserve battery life.
+            LifeMirror Desktop is <strong className="text-[var(--text-primary)]">private by default and local-first</strong>. AI configuration is strictly opt-in, non-blocking, and transparent.
           </p>
-          <div className="p-4 rounded-xl bg-violet-500/10 border border-violet-500/25 space-y-2">
-            <div className="flex items-center gap-2 text-violet-600 dark:text-violet-300 font-semibold text-xs font-mono">
-              <Cpu className="w-4 h-4" /> Decoupled Ingestion & Inference
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="p-4 rounded-xl bg-violet-500/10 border border-violet-500/25 space-y-2">
+              <div className="flex items-center gap-2 text-violet-600 dark:text-violet-300 font-semibold text-xs font-mono">
+                <Cpu className="w-4 h-4" /> On-Device Local AI (Default)
+              </div>
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                100% offline via Ollama (<code className="text-violet-600 dark:text-violet-300">127.0.0.1:11434</code>). Zero external network requests. Prompts and embeddings never leave your computer.
+              </p>
             </div>
-            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              Passive tracking runs continuously at &lt;0.01% CPU ($T=0$). Heavy LLM forward passes (60s memory sync and 10min idle reflections) are paused by default and only compute when explicitly summoned by the user (reflection cards or chat).
-            </p>
+            <div className="p-4 rounded-xl bg-sky-500/10 border border-sky-500/25 space-y-2">
+              <div className="flex items-center gap-2 text-sky-600 dark:text-sky-300 font-semibold text-xs font-mono">
+                <Shield className="w-4 h-4" /> Opt-In Cloud AI (BYOK)
+              </div>
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                Connect your own API key (Groq, OpenAI, OpenRouter) with 0 MB download size. Gated behind an explicit Privacy Review with an interactive live payload preview.
+              </p>
+            </div>
           </div>
           <div className="p-4 rounded-xl bg-[var(--bg-glass)] border border-[var(--border-glass)] space-y-2 text-xs font-mono">
             <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold">
-              <CheckCircle2 className="w-4 h-4" /> Fail-Fast Circuit Breaker
+              <CheckCircle2 className="w-4 h-4" /> Strict Boundary &amp; Cost Protections
             </div>
-            <p className="text-[var(--text-muted)] text-[11px] leading-relaxed">
-              If Ollama is offline or uninstalled, LifeMirror performs a sub-second (600ms) health probe and enters complete dormancy. There are zero background socket hangs, zero retry storms, and zero thermal draw.
-            </p>
+            <ul className="text-[var(--text-muted)] text-[11px] leading-relaxed space-y-1 list-disc list-inside">
+              <li><strong>Pre-flight Scrubbing:</strong> Incognito browsing and domain exclusion blacklist sites are permanently filtered before inference.</li>
+              <li><strong>Never Transmitted:</strong> Passwords, keystrokes, clipboard contents, screen captures, and local SQLite databases are never captured or sent.</li>
+              <li><strong>SSRF Hardening:</strong> Enforces HTTPS for remote WAN endpoints and blocks cloud metadata (169.254.169.254) and private RFC 1918 subnets.</li>
+              <li><strong>Background Cost Guard:</strong> Idle reflection loops are suspended in Cloud mode to prevent unintended billable calls while AFK.</li>
+              <li><strong>1-Click Key Revocation:</strong> Delete your API key from encrypted storage and revert to offline mode instantly at any time.</li>
+            </ul>
           </div>
-          <p className="text-[var(--text-muted)] text-xs sm:text-sm leading-relaxed">
-            Requests are dispatched exclusively to <code className="text-violet-600 dark:text-violet-300 font-mono font-semibold">http://127.0.0.1:11434</code>. Prompts contain zero personally identifiable information (PII) and never pass through OpenAI, Anthropic, or external API proxies. For high-performance desktop PCs with dedicated GPUs, Continuous Background Mode can be enabled in Settings, featuring an automated 3-minute boot grace period.
-          </p>
         </div>
       )
     },

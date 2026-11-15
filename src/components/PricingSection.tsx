@@ -78,7 +78,7 @@ export const PricingSection: React.FC = () => {
                 'Full LifeMirror Desktop app access (Windows, macOS, Linux)',
                 '100% Offline SQLCipher encrypted local database',
                 '100% Standalone operation (no Ollama or AI required)',
-                'Optional pluggable Local AI (Ollama) reflection engine',
+                'Optional pluggable AI: On-Device (Ollama) or Cloud (BYOK)',
                 'Active Interdiction Shield & regex focus blocking',
                 'Chrome Companion Extension & Native Host bridge',
                 'One-click Incognito protocol & memory wipe',

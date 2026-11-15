@@ -34,11 +34,11 @@ export const ArchitectureSection: React.FC = () => {
 
             <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 relative">
               <div className="flex items-center justify-between mb-1">
-                <span className="font-bold text-sm">Ollama Local AI</span>
-                <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 uppercase font-semibold">On-Demand</span>
+                <span className="font-bold text-sm">Inference Engine (Local / Cloud)</span>
+                <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 uppercase font-semibold">Pluggable</span>
               </div>
-              <div className="text-[11px] text-emerald-400/80">http://localhost:11434</div>
-              <div className="text-[10px] text-emerald-500/70 mt-1">Sub-second Fail-Fast (600ms)</div>
+              <div className="text-[11px] text-emerald-400/80">Ollama (100% Offline) or Cloud BYOK (Groq/OpenAI)</div>
+              <div className="text-[10px] text-emerald-500/70 mt-1">Pre-flight Context Scrubbing &amp; SSRF Hardened</div>
             </div>
           </div>
 
