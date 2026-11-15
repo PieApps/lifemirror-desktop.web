@@ -85,9 +85,9 @@ const COMPARISON_DATA: ComparisonRow[] = [
       subtext: 'Requires continuous internet connection & cloud inference subscriptions.',
     },
     lifeMirror: {
-      text: '100% Local Inference (Ollama) or Zero AI',
+      text: 'On-Demand Local AI (Default) or Zero AI',
       status: 'good',
-      subtext: 'Runs on-device via Ollama (Llama, Mistral) or operates 100% standalone without AI.',
+      subtext: 'Decoupled ingestion (<0.01% CPU) with on-demand local inference. Zero fan noise, all-day battery life, and complete offline dormancy.',
     },
   },
   {
@@ -125,7 +125,7 @@ const COMPARISON_DATA: ComparisonRow[] = [
     lifeMirror: {
       text: 'Native Rust + Tauri 2.0 (<50MB RAM)',
       status: 'good',
-      subtext: 'Starts in 200ms, sips minimal memory, and runs silently without battery drain.',
+      subtext: 'Starts in 200ms, <0.01% CPU passive tracking, zero fan spin with on-demand AI, and all-day battery life.',
     },
   },
   {

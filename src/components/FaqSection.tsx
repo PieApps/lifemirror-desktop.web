@@ -4,7 +4,7 @@ import { HelpCircle, ChevronDown, ChevronUp, HelpCircleIcon } from 'lucide-react
 interface FaqItem {
   question: string;
   answer: string;
-  category: 'Privacy' | 'Setup' | 'Features' | 'Licensing' | 'Ecosystem';
+  category: 'Privacy' | 'Setup' | 'Features' | 'Licensing' | 'Ecosystem' | 'Performance';
 }
 
 export const FaqSection: React.FC = () => {
@@ -19,12 +19,22 @@ export const FaqSection: React.FC = () => {
     {
       category: 'Setup',
       question: 'Do I need Ollama or local AI to use LifeMirror Desktop?',
-      answer: 'No. LifeMirror Desktop works 100% standalone out of the box. Continuous OS focus tracking, serpentine S-Curve timeline visualization, browser session grouping, manual reflection notes, system tray controls, and regex focus shields work completely without Ollama or any AI. Ollama is strictly an optional enhancement if you choose to enable automated AI reflection cards and local chat.',
+      answer: 'No. LifeMirror Desktop works 100% standalone out of the box. Continuous OS focus tracking, serpentine S-Curve timeline visualization, browser session grouping, manual reflection notes, system tray controls, and regex focus shields work completely without Ollama or any AI. When you do connect Ollama, LifeMirror defaults to On-Demand Mode—so AI only executes when you explicitly ask for it, keeping your system completely quiet and cool.',
+    },
+    {
+      category: 'Performance',
+      question: 'Why don\'t my laptop fans spin or battery drain with LifeMirror Desktop?',
+      answer: 'Because LifeMirror decouples lightweight passive ingestion from heavy LLM inference. Passive window and tab tracking runs in pure Rust at T=0 using <0.01% CPU. By default, LifeMirror operates in On-Demand AI Mode, pausing heavy background forward passes (60s memory embedding sync and 10min idle reflections). Local AI only runs when you explicitly click "Reflect with AI" or ask a question. Furthermore, if Ollama is offline or uninstalled, the app executes a sub-second (600ms) health probe and remains completely dormant with zero background retry storms.',
+    },
+    {
+      category: 'Privacy',
+      question: 'Can I exclude sensitive websites (like banking, healthcare, or internal portals)?',
+      answer: 'Yes. LifeMirror Desktop includes a Domain Exclusion List in Settings. When a website matches an excluded domain (e.g. your bank or health portal), its URL and window title are immediately suppressed from focus logging. Additionally, when deleting records, LifeMirror enforces PRAGMA secure_delete = ON with WAL checkpoint truncation to physically overwrite unallocated disk pages and prevent forensic recovery.',
     },
     {
       category: 'Setup',
       question: 'Do I need a high-end GPU or powerful computer to run LifeMirror Desktop?',
-      answer: 'Not at all. LifeMirror Desktop is built natively in Rust with Tauri 2.0. The core application is ultra-lightweight (~15MB installer, <50MB RAM). It runs smoothly on any basic laptop or desktop without needing a dedicated GPU or high-end CPU. A GPU is only relevant if you voluntarily choose to run Ollama for local LLMs.',
+      answer: 'Not at all. LifeMirror Desktop is built natively in Rust with Tauri 2.0. The core application is ultra-lightweight (~15MB installer, <50MB RAM). It runs smoothly on any basic laptop or desktop without needing a dedicated GPU or high-end CPU. A GPU is only relevant if you choose Continuous Background AI mode on a desktop workstation.',
     },
     {
       category: 'Ecosystem',

@@ -65,17 +65,17 @@ LifeMirror Desktop is engineered as a 100% offline local utility. No user data, 
 2. SQLCIPHER AES-256 STORAGE & KEY SECURITY
 All database write transactions are encrypted at the page level using SQLCipher (AES-256-CBC). Data files stored on disk (activity_logs, journal_entries, settings) remain unreadable without the local master encryption key. Encryption keys never leave local device storage.
 
-3. OPTIONAL LOCAL OLLAMA LLM PROCESSING
-AI reflections and focus summaries are computed exclusively on your device via local Ollama inference models. This feature is completely optional and disabled unless configured by the user. When enabled, prompts and completions are processed in local memory and are never sent to third-party LLM APIs or external cloud services.
+3. ON-DEMAND LOCAL AI & THERMAL PRESERVATION
+AI reflections and focus summaries are computed on your device via local Ollama inference models. LifeMirror defaults to On-Demand Intelligence Mode: background forward passes are paused to prevent fan spin and battery drain, running only when explicitly summoned. If Ollama is offline, a sub-second (600ms) health probe enters total dormancy. Workstation Continuous Mode includes an automatic 3-minute boot grace period.
 
-4. NATIVE OS FOCUS & ACTIVITY TRACKING
-The native Tauri 2.0 Rust backend captures window titles and active application process names locally to render time-series focus analysis. Activity logs are stored exclusively in your local encrypted SQLCipher database. User-defined blocklists allow instant suppression of tracking for sensitive applications.
+4. NATIVE OS FOCUS & DOMAIN EXCLUSION
+The native Tauri 2.0 Rust backend captures window titles and active application process names locally at <0.01% CPU ($T=0$). Activity logs are stored exclusively in your local encrypted SQLCipher database. User-defined domain and app exclusion lists allow instant suppression of tracking for sensitive portals (banking, health, intranets).
 
 5. COMPANION EXTENSION & INCOGNITO ISOLATION
 The LifeMirror Companion Browser Extension communicates with the desktop host exclusively via local Native Messaging (stdin/stdout). When Incognito Mode is toggled, active session caches are isolated to volatile memory and database writing is instantly suspended.
 
 6. USER DATA OWNERSHIP, EXPORT & TOTAL PURGE
-You maintain complete ownership of all generated data. LifeMirror Desktop provides 1-click JSON and SQLite database exports. Triggering a Database Reset immediately overwrites and deletes local database files with no remote backups retained.
+You maintain complete ownership of all generated data. LifeMirror Desktop provides 1-click JSON and SQLite database exports. Triggering a Database Purge enforces PRAGMA secure_delete = ON and WAL truncation to securely overwrite and erase disk files with zero forensic remnants.
 
 7. THIRD-PARTY DISCLOSURES & OPEN SOURCE VERIFICATION
 LifeMirror Desktop contains zero third-party data broker integrations, zero ad trackers, and zero network cookies. The codebase is transparent and open-source under the MIT license, allowing independent security auditing.
@@ -160,26 +160,34 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
     },
     {
       id: 'ollama-llm',
-      title: '3. Optional Local Ollama LLM Processing & Privacy',
-      category: 'Optional AI',
+      title: '3. On-Demand Local AI & Thermal Preservation',
+      category: 'Local AI',
       icon: Cpu,
-      badge: 'Optional On-Device Inference',
+      badge: 'On-Demand Local Inference',
       badgeColor: 'text-violet-600 dark:text-violet-400 border-violet-500/30 bg-violet-500/10',
       content: (
         <div className="space-y-4">
           <p className="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
-            LifeMirror Desktop works 100% standalone. If you choose to enable automated AI reflections, you can optionally connect locally deployed large language models (such as <strong className="text-[var(--text-primary)]">Ollama with Llama 3 or Mistral</strong>) running on your hardware (CPU or GPU).
+            LifeMirror Desktop works 100% standalone. When local AI is configured via Ollama, LifeMirror operates by default in <strong className="text-[var(--text-primary)]">On-Demand Intelligence Mode</strong> to eliminate laptop fan spin and preserve battery life.
           </p>
           <div className="p-4 rounded-xl bg-violet-500/10 border border-violet-500/25 space-y-2">
             <div className="flex items-center gap-2 text-violet-600 dark:text-violet-300 font-semibold text-xs font-mono">
-              <Cpu className="w-4 h-4" /> Localhost Endpoint Binding
+              <Cpu className="w-4 h-4" /> Decoupled Ingestion & Inference
             </div>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              Requests are dispatched exclusively to <code className="text-violet-600 dark:text-violet-300 font-mono font-semibold">http://127.0.0.1:11434</code>. Prompts contain zero personally identifiable information (PII) and never pass through OpenAI, Anthropic, or external API proxies.
+              Passive tracking runs continuously at &lt;0.01% CPU ($T=0$). Heavy LLM forward passes (60s memory sync and 10min idle reflections) are paused by default and only compute when explicitly summoned by the user (reflection cards or chat).
+            </p>
+          </div>
+          <div className="p-4 rounded-xl bg-[var(--bg-glass)] border border-[var(--border-glass)] space-y-2 text-xs font-mono">
+            <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold">
+              <CheckCircle2 className="w-4 h-4" /> Fail-Fast Circuit Breaker
+            </div>
+            <p className="text-[var(--text-muted)] text-[11px] leading-relaxed">
+              If Ollama is offline or uninstalled, LifeMirror performs a sub-second (600ms) health probe and enters complete dormancy. There are zero background socket hangs, zero retry storms, and zero thermal draw.
             </p>
           </div>
           <p className="text-[var(--text-muted)] text-xs sm:text-sm leading-relaxed">
-            Reflection summaries generated by the local AI are written directly to your SQLCipher database. You maintain complete control over model selection, temperature settings, and prompt context windows.
+            Requests are dispatched exclusively to <code className="text-violet-600 dark:text-violet-300 font-mono font-semibold">http://127.0.0.1:11434</code>. Prompts contain zero personally identifiable information (PII) and never pass through OpenAI, Anthropic, or external API proxies. For high-performance desktop PCs with dedicated GPUs, Continuous Background Mode can be enabled in Settings, featuring an automated 3-minute boot grace period.
           </p>
         </div>
       )
@@ -212,7 +220,7 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
             <li className="flex items-start gap-2 bg-[var(--bg-glass)] p-3 rounded-lg border border-[var(--border-glass)]">
               <span className="text-indigo-500 font-bold">•</span>
               <div>
-                <strong className="text-[var(--text-primary)]">Custom App Blocklists:</strong> You can exclude sensitive applications (e.g. password managers, banking apps, health portals) from ever being logged.
+                <strong className="text-[var(--text-primary)]">Domain & App Exclusion Lists:</strong> You can exclude sensitive websites and desktop apps (e.g. password managers, banking portals, healthcare dashboards, corporate intranets) from ever being logged.
               </div>
             </li>
           </ul>
@@ -273,10 +281,10 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
             </div>
             <div className="bg-[var(--bg-glass)] p-4 rounded-xl border border-rose-500/25">
               <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-semibold mb-2 text-xs font-mono">
-                <Trash2 className="w-4 h-4" /> Instant Database Purge
+                <Trash2 className="w-4 h-4" /> Physical Database Purge
               </div>
               <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                Trigger a complete database wipe to securely overwrite and erase disk files with zero recovery remnants.
+                Trigger a purge to securely overwrite disk files via <code className="text-rose-400 font-mono">PRAGMA secure_delete = ON</code> and truncate WAL checkpoints with zero forensic recovery remnants.
               </p>
             </div>
           </div>

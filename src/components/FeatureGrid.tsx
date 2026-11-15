@@ -18,21 +18,21 @@ export const FeatureGrid: React.FC = () => {
       color: 'text-violet-400 border-violet-500/30 bg-violet-500/10',
       items: [
         'Serpentine SVG S-Curve Timeline visualizer',
-        'Continuous OS-level active window focus polling loop',
+        'Ultra-light <0.01% CPU passive OS window focus poller ($T=0$)',
         'Chrome Native Messaging Bridge (stdio pipe, zero open ports)',
         'Micro-task diversion folding & focus transition logic',
       ],
     },
     {
       title: 'Reflect',
-      badge: 'AI Optional',
+      badge: 'On-Demand AI',
       icon: Bot,
       color: 'text-cyan-400 border-cyan-500/30 bg-cyan-500/10',
       items: [
-        'Encrypted local reflection journal & manual daily notes (Standalone)',
-        'Optional pluggable Ollama local AI integration (localhost:11434)',
-        'Optional 2-sentence daily mindfulness reflection cards',
-        'Optional character-by-character offline streaming AI chat',
+        'On-Demand Intelligence (Default & Recommended): zero fan spin & zero background inference',
+        'Fail-fast circuit breaker: sub-second (600ms) check & complete offline dormancy',
+        'Optional Continuous Background Mode with 3-minute boot delay for GPU workstations',
+        'Encrypted local reflection journal & character-by-character offline streaming chat',
       ],
     },
     {
@@ -41,9 +41,9 @@ export const FeatureGrid: React.FC = () => {
       icon: Shield,
       color: 'text-red-400 border-red-500/30 bg-red-500/10',
       items: [
-        'Phase 1: Hyper-fast Regex Engine for blacklists (Standalone, zero AI)',
-        'Phase 2: Optional Local AI Intention Lock evaluator (Ollama)',
-        'Fullscreen glassmorphic overlay shield on distraction',
+        'Phase 1: Hyper-fast Regex Engine for distraction blacklists',
+        'Domain Exclusion List: prevent sensitive sites (banking/health) from logging',
+        'Physical erasure: PRAGMA secure_delete = ON, WAL truncation & unattached notes safety',
         'Instant 1-click Incognito memory wipe & blur lockout',
       ],
     },
@@ -65,10 +65,10 @@ export const FeatureGrid: React.FC = () => {
       icon: Sliders,
       color: 'text-amber-400 border-amber-500/30 bg-amber-500/10',
       items: [
+        'AI Processing Mode selector: On-Demand (Default) vs. Continuous Background',
         'Dynamic log duration threshold slider (60s to 300s filter)',
         'Dynamic brand-colored vector icons (VS Code, Spotify, Slack)',
         'System status tray integration & close-to-tray execution',
-        'Light & Dark frosted glass theme persistence',
       ],
     },
     {
