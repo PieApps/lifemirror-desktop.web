@@ -37,6 +37,16 @@ export const FaqSection: React.FC = () => {
       answer: 'Not at all. LifeMirror Desktop is built natively in Rust with Tauri 2.0. The core application is ultra-lightweight (~15MB installer, <50MB RAM). It runs smoothly on any basic laptop or desktop without needing a dedicated GPU or high-end CPU. A GPU is only relevant if you choose Continuous Background AI mode on a desktop workstation.',
     },
     {
+      category: 'Features',
+      question: 'How does the Knowledge Vault and autonomous note-taking work?',
+      answer: 'LifeMirror automatically organizes your work sessions, projects, and periodic reviews into a local plain-text Markdown vault located in ~/Documents/LifeMirror Vault/. Inspired by Andrej Karpathy\'s LLM Wiki architecture, your activity is synthesized with standard YAML frontmatter, bidirectional [[wikilinks]], and formatted executive KPI dashboards. You can browse, search, and edit notes inside LifeMirror or click "Open in Obsidian" to view your graph in Obsidian, Logseq, or VS Code with 1 click.',
+    },
+    {
+      category: 'Features',
+      question: 'How does the "Don\'t Make Me Think" 3-tier periodic notes hierarchy work?',
+      answer: 'To prevent cognitive fatigue and information overload, LifeMirror enforces a progressive drill-down hierarchy: Monthly Reviews link strictly to Weekly Reviews; Weekly Reviews link strictly to the 7 Daily Reviews; and Daily Reviews link to curated major work sessions (>2m). Macro reviews stay clean, concise, and scannable, while interactive breadcrumbs allow instant 1-click drill-up and drill-down.',
+    },
+    {
       category: 'Ecosystem',
       question: 'Where can I install the companion browser extension?',
       answer: 'Directly from the official Chrome Web Store. It works seamlessly across Google Chrome, Brave, Microsoft Edge, Arc, Opera, Vivaldi, and all Chromium browsers via secure Native Messaging stdio pipes with zero open network ports.',

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Bot, Shield, BarChart3, Sliders, Download } from 'lucide-react';
+import { Compass, Bot, Shield, BarChart3, Sliders, BookOpen } from 'lucide-react';
 
 interface FeatureCategory {
   title: string;
@@ -21,6 +21,18 @@ export const FeatureGrid: React.FC = () => {
         'Ultra-light <0.01% CPU passive OS window focus poller ($T=0$)',
         'Chrome Native Messaging Bridge (stdio pipe, zero open ports)',
         'Micro-task diversion folding & focus transition logic',
+      ],
+    },
+    {
+      title: 'Synthesize',
+      badge: 'Knowledge Vault & Wiki',
+      icon: BookOpen,
+      color: 'text-fuchsia-400 border-fuchsia-500/30 bg-fuchsia-500/10',
+      items: [
+        '100% Local Obsidian Markdown Vault (~/Documents/LifeMirror Vault)',
+        'Autonomous Karpathy-style LLM Wiki with bidirectional [[wikilinks]]',
+        '3-tier progressive reviews (Day/Week/Month) with Executive KPI strips',
+        'Deep-work session notes, 1-click AI enrichment, & resizable sidepanels',
       ],
     },
     {
@@ -69,18 +81,6 @@ export const FeatureGrid: React.FC = () => {
         'Dynamic log duration threshold slider (60s to 300s filter)',
         'Dynamic brand-colored vector icons (VS Code, Spotify, Slack)',
         'System status tray integration & close-to-tray execution',
-      ],
-    },
-    {
-      title: 'Install',
-      badge: 'Cross-Platform',
-      icon: Download,
-      color: 'text-indigo-400 border-indigo-500/30 bg-indigo-500/10',
-      items: [
-        'Native installers for Windows (.exe/.msi), macOS (.dmg), Linux (.deb)',
-        'Automated native host registration script (`npm run install-host`)',
-        'Native one-click model downloader inside app',
-        'Embedded interactive documentation & setup guides',
       ],
     },
   ];

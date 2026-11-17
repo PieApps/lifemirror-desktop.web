@@ -72,6 +72,19 @@ LifeMirror Desktop decouples passive focus tracking ($T=0$ in native Rust at <0.
 - **Domain Exclusion**: Configure domain rules in Settings to completely suppress tracking on sensitive portals (e.g. banking, healthcare, internal VPNs).
 - **Physical Erasure**: Deleting activity records enforces \`PRAGMA secure_delete = ON\` with WAL checkpoint truncation to physically overwrite unallocated disk blocks.
 - **Incognito Isolation**: Instantly suspends all database writes and isolates sessions to volatile memory.
+
+---
+
+## 5. Knowledge Vault & Autonomous LLM Wiki
+
+- **100% Local & Obsidian-Compatible**: Stores notes directly in \`~/Documents/LifeMirror Vault/\` using standard Markdown and YAML frontmatter. Open and edit in Obsidian, Logseq, or VS Code with 1 click.
+- **3-Tier Periodic Notes Hierarchy**:
+  - 🗓️ **Monthly Review** (\`periodic/monthly_YYYY-MM.md\`): Executive synthesis linking strictly to Weekly reviews with zero micro-session noise.
+  - 📅 **Weekly Review** (\`periodic/weekly_YYYY-Www.md\`): Summarizes productivity, active hours, and links strictly to 7 Daily reviews.
+  - ☀️ **Daily Review** (\`periodic/daily_YYYY-MM-DD.md\`): Summarizes focus and links to curated key work sessions (>2m) with human-readable titles.
+- **Executive KPI Dashboard Strips**: Renders high-contrast tiles (Active Time, Top Project, Review Horizon, Coverage) and interactive breadcrumb navigation for instant 1-click drill-up.
+- **Session Activity Drawer**: Click any activity block on your timeline to compile deep-work markdown notes, run 1-click AI enrichment, edit inline, or move to \`.trash/\`.
+- **Fluid Resizable Sidepanels**: Draggable splitter bars (\`cursor-col-resize\`) let you smoothly adjust sidebar widths with persistent settings.
 `
   },
   {
@@ -141,6 +154,15 @@ PRAGMA wal_checkpoint(TRUNCATE);
 Cubic Bézier curve segments sweep alternating left and right margins down the page:
 $$y = (i + 0.5) \\times \\text{rowHeight}$$
 $$x = (i \\pmod 2 == 0) ? \\text{width} \\times 0.875 : \\text{width} \\times 0.125$$
+
+---
+
+## Knowledge Vault Engine (\`vault.rs\`)
+
+- **Safe Path Traversal Protection**: \`sanitize_relative_path\` rejects \`..\` segments, null bytes, and empty inputs. \`resolve_safe_vault_path\` verifies canonicalized target paths strictly reside within the canonical vault root, neutralizing symlink escape vulnerabilities.
+- **Progressive Periodic Rollups**: \`compile_period_note\` generates strict 3-tier periodic notes hierarchy (Monthly $\\rightarrow$ Weekly $\\rightarrow$ Daily $\\rightarrow$ Curated Sessions), preventing cognitive fatigue.
+- **Scheme Whitelist**: External URLs inside notes are restricted to \`http:\` and \`https:\`. Dangerous URI protocols (\`file:\`, \`javascript:\`) are blocked.
+- **Atomic Reference Scrubbing**: \`delete_vault_file\` stages items in \`.trash/\` and scrubs all direct and aliased wikilinks (\`[[target|alias]]\`) across the vault.
 `
   },
   {
@@ -204,6 +226,71 @@ Before committing changes to LifeMirror Desktop, adhere to the strict verificati
 3. **Fail-Fast Rule**: Ollama availability checks must fail within 600ms without background retry storms when offline.
 4. **Physical Purge Rule**: Purge routines must execute \`PRAGMA secure_delete = ON\` and WAL truncation while preserving unattached manual notes.
 5. **Compilation**: Run \`npm run build\` and \`cargo test --manifest-path src-tauri/Cargo.toml\`.
+`
+  },
+  {
+    id: 'knowledge-vault',
+    title: 'Knowledge Vault & LLM Wiki',
+    category: 'User',
+    content: `# 📚 Knowledge Vault & Autonomous LLM Wiki
+
+Inspired by Andrej Karpathy's LLM Wiki architecture and Steve Krug's *Don't Make Me Think* design principles, LifeMirror transforms raw computer activity logs into a permanent, interlinked Markdown knowledge base.
+
+---
+
+## 1. Local-First & Obsidian-Native
+
+- **Vault Location**: Stored directly in \`~/Documents/LifeMirror Vault/\` (on Windows: \`C:\\Users\\<User>\\Documents\\LifeMirror Vault\\\`).
+- **Standard Markdown**: 100% interoperable with Obsidian, Logseq, Foam, VS Code, or any text editor.
+- **Bidirectional Links**: Uses standard \`[[wikilinks]]\` and aliased links (\`[[projects/lifemirror|LifeMirror]]\`).
+- **1-Click External Editing**: Click **"Open in Obsidian"** in the top navigation bar to launch the vault or active note in your default editor.
+
+---
+
+## 2. Vault Hierarchy
+
+\`\`\`text
+~/Documents/LifeMirror Vault/
+├── index.md             # Hub linking all projects, topics, and periodic reviews
+├── log.md               # Master chronological activity append log
+├── projects/            # Project hubs auto-synced from memory nodes and custom notes
+├── topics/              # Concept and research synthesis pages
+├── sessions/            # Deep-dive work session notes compiled from timeline events
+├── periodic/            # 3-tier hierarchical periodic reviews
+└── .trash/              # Safe staging folder for archived or deleted notes
+\`\`\`
+
+---
+
+## 3. "Don't Make Me Think" 3-Tier Drill-Down
+
+To prevent cognitive fatigue and information overload:
+
+1. 🗓️ **Monthly Review (\`periodic/monthly_YYYY-MM.md\`)**:
+   - Executive synthesis summarizing month-long momentum, top projects, and active focus hours.
+   - Links exclusively to the month's **Weekly Reviews** (\`[[periodic/weekly_2026-W47|Week 47]]\`). Zero micro-session clutter.
+2. 📅 **Weekly Review (\`periodic/weekly_YYYY-Www.md\`)**:
+   - Summarizes weekly accomplishments.
+   - Links exclusively to the 7 **Daily Reviews** of that week with duration badges. Offline days are labeled \`*(Offline / Rest)*\`.
+3. ☀️ **Daily Review (\`periodic/daily_YYYY-MM-DD.md\`)**:
+   - Summarizes daily focus and links to curated key work sessions (>2 minutes) with clean titles:
+     \`[[sessions/20261116_0930_backend-refactor|09:30 AM – Backend Refactor (45m)]]\`.
+
+---
+
+## 4. Executive Dashboards & Breadcrumbs
+
+- **Executive KPI Strip**: Standardized high-contrast tiles (Active Time, Top Project, Review Horizon, Coverage) render at the top of every periodic note.
+- **Interactive Breadcrumbs**: Clickable navigation (\`> [[index|🏠 Hub]] > [[weekly|Week 47]] > **Day Review**\`) enables instant 1-click drill-up.
+- **Native Tables**: Parses markdown tables into modern HTML tables with formatted headers and hover effects.
+
+---
+
+## 5. Timeline Integration & Resizable Sidepanels
+
+- **1-Click Period Note**: In the timeline header, click **"Day Note"**, **"Week Note"**, or **"Month Note"** to compile and view the period's note instantly.
+- **Session Drawer**: Click any timeline block to open the slide-out drawer, compile session notes, run 1-click AI enrichment, edit inline, or move notes to \`.trash/\`.
+- **Draggable Resizer Bars**: Drag splitter bars (\`cursor-col-resize\`) to customize sidebar widths across the Knowledge Vault explorer (220px–600px), main AI sidepanel (320px–750px), and session drawer (360px–850px). Settings are persisted across sessions.
 `
   }
 ];
