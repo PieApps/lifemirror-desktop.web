@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Bot, Shield, BarChart3, Sliders, BookOpen } from 'lucide-react';
+import { Compass, Bot, Shield, Volume2, Sparkles, BookOpen } from 'lucide-react';
 
 interface FeatureCategory {
   title: string;
@@ -13,74 +13,74 @@ export const FeatureGrid: React.FC = () => {
   const categories: FeatureCategory[] = [
     {
       title: 'Track',
-      badge: 'Continuous Focus',
+      badge: 'Living River of Flow',
       icon: Compass,
       color: 'text-violet-400 border-violet-500/30 bg-violet-500/10',
       items: [
-        'Serpentine SVG S-Curve Timeline visualizer',
-        'Ultra-light <0.01% CPU passive OS window focus poller ($T=0$)',
-        'Chrome Native Messaging Bridge (stdio pipe, zero open ports)',
-        'Micro-task diversion folding & focus transition logic',
+        'Serpentine S-Curve river with Estuary of Time ripples',
+        'Live FLOWING status badge with real-time active ticker',
+        'User-controlled grouping: Episodes vs. Moments unbundling',
+        'Ultra-light <0.01% CPU passive OS focus tracking ($T=0$)',
       ],
     },
     {
       title: 'Synthesize',
-      badge: 'Knowledge Vault & Wiki',
+      badge: 'Knowledge Vault & Tapestry',
       icon: BookOpen,
       color: 'text-fuchsia-400 border-fuchsia-500/30 bg-fuchsia-500/10',
       items: [
         '100% Local Obsidian Markdown Vault (~/Documents/LifeMirror Vault)',
+        'The Friday Afternoon Tapestry: celebratory 7-day weekly opus',
         'Autonomous Karpathy-style LLM Wiki with bidirectional [[wikilinks]]',
-        '3-tier progressive reviews (Day/Week/Month) with Executive KPI strips',
-        'Deep-work session notes, 1-click AI enrichment, & resizable sidepanels',
+        '3-tier progressive reviews (Day/Week/Month) with KPI strips',
       ],
     },
     {
       title: 'Reflect',
-      badge: 'Local-First or Cloud AI',
+      badge: 'Proof of Craft & AI',
       icon: Bot,
       color: 'text-cyan-400 border-cyan-500/30 bg-cyan-500/10',
       items: [
-        'On-Demand Local AI (Default): zero fan spin, offline Ollama models, & 600ms fail-fast dormancy',
-        'Optional Cloud AI (BYOK): instant 0 MB setup with Groq free tier, OpenAI, or OpenRouter',
-        'Privacy & Data Impact Review: live payload preview, SSRF hardening, & 1-click key revocation',
-        'Strict pre-flight scrubbing: incognito browsing & excluded domains are never transmitted',
+        'Proof of Craft: 1200x675 2x Retina Flow Postcard Exporter',
+        'The Evening Epilogue: golden-hour closure with cinematic reels',
+        'On-Demand Local Biographer AI: zero fan spin & 600ms dormancy',
+        'Optional Cloud AI (BYOK) with live payload preview & 1-click revocation',
       ],
     },
     {
       title: 'Protect',
-      badge: 'Active Interdiction',
+      badge: '1-Click Privacy Scalpel',
       icon: Shield,
       color: 'text-red-400 border-red-500/30 bg-red-500/10',
       items: [
-        'Phase 1: Hyper-fast Regex Engine for distraction blacklists',
-        'Domain Exclusion List: prevent sensitive sites (banking/health) from logging',
-        'Physical erasure: PRAGMA secure_delete = ON, WAL truncation & unattached notes safety',
-        'Instant 1-click Incognito memory wipe & blur lockout',
+        '1-Click Privacy Scalpel: instant domain exclusion in session drawer',
+        'Zero-Port OpenSSL SQLCipher AES-256 database cryptography',
+        'Physical erasure: PRAGMA secure_delete = ON & WAL truncation',
+        'Hyper-fast Regex Engine & Active Intention distraction defense',
       ],
     },
     {
-      title: 'Understand',
-      badge: 'Deep Analytics',
-      icon: BarChart3,
+      title: 'Instrument',
+      badge: 'Keyboard & Audio Haptics',
+      icon: Volume2,
       color: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10',
       items: [
-        'Shield deflection analytics & repelled distraction counter',
-        'Aggregated daily metrics & session duration rollups',
-        'Browser tab session grouping & accordion expansion',
-        'Real-time active focus ticker (second-by-second client tick)',
+        'Keyboard instrument navigation: J/K glide, Space inspect, Esc dismiss',
+        'Tactile Web Audio Synthesizer: woodblock ticks & golden hour chimes',
+        'Tactile Sound Switch ([ 🔊 / 🔇 ]) in header & ⌘M shortcut',
+        'Zen Sanctum (⌘D): ambient fullscreen flow with floating intention HUD',
       ],
     },
     {
-      title: 'Customize',
-      badge: 'Tailored Control',
-      icon: Sliders,
+      title: 'Intend',
+      badge: 'Mindful Guidance',
+      icon: Sparkles,
       color: 'text-amber-400 border-amber-500/30 bg-amber-500/10',
       items: [
-        'AI Processing Mode selector: On-Demand (Default) vs. Continuous Background',
-        'Dynamic log duration threshold slider (60s to 300s filter)',
-        'Dynamic brand-colored vector icons (VS Code, Spotify, Slack)',
-        'System status tray integration & close-to-tray execution',
+        'Universal ⌘K Celestial Spotlight command palette with omni-search',
+        'The Morning Prelude: 1-click intention presets (Deep Work, UI, Bugs)',
+        'Day 1 Zero-State Grace & Interactive Studio Demo River',
+        'Fluid native date picker & calendar ribbon navigation',
       ],
     },
   ];

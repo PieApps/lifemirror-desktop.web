@@ -85,6 +85,19 @@ LifeMirror Desktop decouples passive focus tracking ($T=0$ in native Rust at <0.
 - **Executive KPI Dashboard Strips**: Renders high-contrast tiles (Active Time, Top Project, Review Horizon, Coverage) and interactive breadcrumb navigation for instant 1-click drill-up.
 - **Session Activity Drawer**: Click any activity block on your timeline to compile deep-work markdown notes, run 1-click AI enrichment, edit inline, or move to \`.trash/\`.
 - **Fluid Resizable Sidepanels**: Draggable splitter bars (\`cursor-col-resize\`) let you smoothly adjust sidebar widths with persistent settings.
+
+---
+
+## 6. 1.0 Gold Master: Keyboard Instrument & Proof of Craft
+
+- **🌊 Living S-Curve River Timeline**: The active moment pulses with harmonic dual-wave ripples (\`animate-ping\` / \`animate-pulse\`) and a live \`FLOWING · {duration}\` status badge ticking up second-by-second.
+- **🎹 Keyboard Instrument Haptics**: Glide through your day with \`J\` / \`K\`, inspect with \`Space\`, dismiss with \`Escape\`, and toggle the Web Audio acoustic synthesizer with \`⌘M\` (\`[ 🔊 / 🔇 ]\`).
+- **🧘 Zen Sanctum (\`⌘D\`)**: Enter a distraction-free, fullscreen flow state with a floating ambient intention HUD capsule.
+- **⚡ Universal ⌘K Celestial Spotlight**: Access search, historical episodes, and quick actions from anywhere in the app with keyboard execution.
+- **🌅 Morning Prelude & Daily Intention**: Start with clear intention using 1-click presets (\`⚡ Deep Architecture Refactor\`, \`🎨 Design & Polish UI\`, \`🐛 Bug Triage & Hardening\`, \`📝 Writing & Strategy\`).
+- **🌅 Evening Epilogue & 🌟 The Friday Afternoon Tapestry**: Golden-hour closure ceremony and 7-day weekly opus celebration with cinematic playback reels.
+- **📸 Proof of Craft Flow Postcards**: 1-click export of breathtaking 1200x675 2x Retina dark-mode visual artifacts with clipboard copy and PNG download.
+- **🛡️ 1-Click Privacy Scalpel**: Instantly exclude domains and scrub logs directly from the Session Drawer header and journey rows.
 `
   },
   {
