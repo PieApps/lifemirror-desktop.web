@@ -73,6 +73,11 @@ export const FaqSection: React.FC = () => {
     },
     {
       category: 'Features',
+      question: 'How does The Living Mirror analyze apps and websites without cloud trackers or noisy charts?',
+      answer: 'Instead of guilt-inducing app leaderboards or pie charts, LifeMirror runs a 100% local SQL transition analysis over your last 14 days to surface one clear behavioral truth at a time: Craft Bridges (short docs/repo lookups that return to deep work), Streak Triggers (apps or feeds that precede rapid switching), and personal site Tipping Points. It requires at least 3 visits across 2 days, ignores after-hours rest past 8:00 PM, and strictly filters out all excluded domains.',
+    },
+    {
+      category: 'Features',
       question: 'What happens when I toggle Incognito Mode?',
       answer: 'Toggling Incognito Mode instantly wipes in-memory active session caches, displays a frosted glass lockout message, halts all database write transactions, and shifts AI chat routing to a volatile, non-saved memory array to guarantee complete privacy.',
     },

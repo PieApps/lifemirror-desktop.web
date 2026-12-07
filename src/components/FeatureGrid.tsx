@@ -19,7 +19,7 @@ export const FeatureGrid: React.FC = () => {
       items: [
         'Serpentine S-Curve river with Estuary of Time ripples',
         'Live FLOWING status badge with real-time active ticker',
-        'User-controlled grouping: Episodes vs. Moments unbundling',
+        'Smart Idle & Passive Window Guard: trims unattended desk time',
         'Ultra-light <0.01% CPU passive OS focus tracking ($T=0$)',
       ],
     },
@@ -41,10 +41,10 @@ export const FeatureGrid: React.FC = () => {
       icon: Bot,
       color: 'text-cyan-400 border-cyan-500/30 bg-cyan-500/10',
       items: [
+        'The Living Mirror: 14-day Horizon Bar (Build / Lookup / Drift)',
+        'Behavioral Gravity: discovers Craft Bridges, Triggers & Tipping Points',
         'Proof of Craft: 1200x675 2x Retina Flow Postcard Exporter',
-        'The Evening Epilogue: golden-hour closure with cinematic reels',
-        'On-Demand Local Biographer AI: zero fan spin & 600ms dormancy',
-        'Optional Cloud AI (BYOK) with live payload preview & 1-click revocation',
+        'On-Demand Local Biographer AI or BYOK Cloud with live payload preview',
       ],
     },
     {
@@ -77,10 +77,10 @@ export const FeatureGrid: React.FC = () => {
       icon: Sparkles,
       color: 'text-amber-400 border-amber-500/30 bg-amber-500/10',
       items: [
+        'Morning Prelude with Golden Window chronotype whispers',
+        'Evening Epilogue with Intention vs. Reality alignment & 1% shifts',
         'Universal ⌘K Celestial Spotlight command palette with omni-search',
-        'The Morning Prelude: 1-click intention presets (Deep Work, UI, Bugs)',
         'Day 1 Zero-State Grace & Interactive Studio Demo River',
-        'Fluid native date picker & calendar ribbon navigation',
       ],
     },
   ];

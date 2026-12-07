@@ -104,9 +104,9 @@ const COMPARISON_DATA: ComparisonRow[] = [
       subtext: 'Unstructured video timeline of raw screen recordings.',
     },
     lifeMirror: {
-      text: 'Mindful S-Curve Reflection & Context Resumption',
+      text: 'The Living Mirror & Behavioral Gravity',
       status: 'good',
-      subtext: 'A serpentine visual story of your cognitive day plus 1-click resumption of interrupted work.',
+      subtext: 'Serpentine S-curve story, Horizon Bar (Build/Lookup/Drift), Intention vs. Reality alignment, and transition gravity (Bridges, Triggers & Tipping Points) instead of guilt leaderboards.',
     },
   },
   {

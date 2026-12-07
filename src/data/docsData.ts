@@ -69,7 +69,8 @@ LifeMirror Desktop decouples passive focus tracking ($T=0$ in native Rust at <0.
 
 ## 4. Privacy, Domain Exclusion & Physical Erasure
 
-- **Domain Exclusion**: Configure domain rules in Settings to completely suppress tracking on sensitive portals (e.g. banking, healthcare, internal VPNs).
+- **Smart Idle & Passive Window Guard**: Automatically pauses and trims unattended windows (300s general / 900s browser & static file managers) so stepping away from your desk never inflates work hours.
+- **Domain Exclusion**: Configure domain rules in Settings to completely suppress tracking on sensitive portals (e.g. banking, healthcare, internal VPNs). Excluded domains are also filtered out of all Living Mirror behavioral insights.
 - **Physical Erasure**: Deleting activity records enforces \`PRAGMA secure_delete = ON\` with WAL checkpoint truncation to physically overwrite unallocated disk blocks.
 - **Incognito Isolation**: Instantly suspends all database writes and isolates sessions to volatile memory.
 
@@ -94,8 +95,9 @@ LifeMirror Desktop decouples passive focus tracking ($T=0$ in native Rust at <0.
 - **🎹 Keyboard Instrument Haptics**: Glide through your day with \`J\` / \`K\`, inspect with \`Space\`, dismiss with \`Escape\`, and toggle the Web Audio acoustic synthesizer with \`⌘M\` (\`[ 🔊 / 🔇 ]\`).
 - **🧘 Zen Sanctum (\`⌘D\`)**: Enter a distraction-free, fullscreen flow state with a floating ambient intention HUD capsule.
 - **⚡ Universal ⌘K Celestial Spotlight**: Access search, historical episodes, and quick actions from anywhere in the app with keyboard execution.
-- **🌅 Morning Prelude & Daily Intention**: Start with clear intention using 1-click presets (\`⚡ Deep Architecture Refactor\`, \`🎨 Design & Polish UI\`, \`🐛 Bug Triage & Hardening\`, \`📝 Writing & Strategy\`).
-- **🌅 Evening Epilogue & 🌟 The Friday Afternoon Tapestry**: Golden-hour closure ceremony and 7-day weekly opus celebration with cinematic playback reels.
+- **🪞 The Living Mirror & Behavioral Gravity (100% Offline)**: Replaces vanity productivity scores with a clean **Horizon Bar** (\`Build / Lookup / Drift\`) and 14-day pattern cards—surfacing your **Golden Window**, **Craft Bridges** (docs/repos that keep you in flow), **Streak Triggers**, and site **Tipping Points** (computed locally in SQL while respecting excluded domains and after-hours rest).
+- **🌅 Morning Prelude & Golden Window Whispers**: Start with clear intention using 1-click presets (\`⚡ Deep Architecture Refactor\`, \`🎨 Design & Polish UI\`, \`🐛 Bug Triage & Hardening\`, \`📝 Writing & Strategy\`) paired with your personal peak focus window.
+- **🌅 Evening Epilogue & 🌟 The Friday Afternoon Tapestry**: Golden-hour closure with **Intention vs. Reality** alignment, **Tomorrow's 1% Shift**, and 7-day weekly opus playback reels.
 - **📸 Proof of Craft Flow Postcards**: 1-click export of breathtaking 1200x675 2x Retina dark-mode visual artifacts with clipboard copy and PNG download.
 - **🛡️ 1-Click Privacy Scalpel**: Instantly exclude domains and scrub logs directly from the Session Drawer header and journey rows.
 `
