@@ -3,65 +3,57 @@ import { MOCK_TIMELINE_DATA, ActivityLogDemo } from '../data/demoData';
 import { ChevronDown, ChevronUp, Lock, Sliders, ShieldAlert, Sparkles } from 'lucide-react';
 
 export const SCurveDemo: React.FC = () => {
-  const [logs, setLogs] = useState<ActivityLogDemo[]>(MOCK_TIMELINE_DATA);
+  const [logs] = useState<ActivityLogDemo[]>(MOCK_TIMELINE_DATA);
   const [expandedAccordionId, setExpandedAccordionId] = useState<number | null>(2);
   const [minLogThreshold, setMinLogThreshold] = useState(60);
-  const [activeNoteId, setActiveNoteId] = useState<number | null>(1);
-  const [editingNoteText, setEditingNoteText] = useState(logs[0].notes || '');
 
   const rowHeight = 160;
   const svgWidth = 800;
   const totalRows = logs.length;
   const svgHeight = totalRows * rowHeight;
 
-  const handleSaveNote = (id: number) => {
-    setLogs((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, notes: editingNoteText } : item))
-    );
-    setActiveNoteId(null);
-  };
-
   const filteredLogs = logs.filter((log) => log.duration === 0 || log.duration >= minLogThreshold);
 
   return (
     <section id="timeline-demo" className="py-24 px-6 max-w-7xl mx-auto text-center">
       <div className="mb-12">
-        <span className="text-xs font-mono uppercase tracking-widest text-violet-400 font-semibold">
-          Interactive Product Simulation
+        <span className="text-xs uppercase tracking-widest text-violet-400 font-semibold">
+          Interactive Preview
         </span>
         <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--text-primary)] mt-3 mb-4">
-          The Serpentine S-Curve Timeline
+          See Your Day as a Story, Not a Spreadsheet
         </h2>
         <p className="text-[var(--text-secondary)] max-w-2xl mx-auto text-sm sm:text-base">
-          Experience how LifeMirror Desktop maps your computer focus sessions along a smooth winding cubic Bézier curve. 100% standalone and private — click any node to inspect details or expand grouped tab accordions!
+          LifeMirror turns your apps and browser tabs into one calm, winding visual path. Slide the filter to hide quick switches, or click any browser bundle to see the tabs inside.
         </p>
       </div>
 
       {/* Control Bar */}
-      <div className="max-w-4xl mx-auto glass-card p-4 mb-10 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+      <div className="max-w-4xl mx-auto glass-card p-4 mb-10 flex flex-wrap items-center justify-between gap-4 text-xs">
         <div className="flex items-center gap-3">
           <Sliders className="w-4 h-4 text-violet-400" />
-          <span className="text-[var(--text-secondary)]">Min Duration Filter:</span>
+          <span className="text-[var(--text-secondary)] font-medium">Hide quick switches shorter than:</span>
           <input
             type="range"
             min="60"
             max="300"
-            step="30"
+            step="60"
             value={minLogThreshold}
             onChange={(e) => setMinLogThreshold(Number(e.target.value))}
+            aria-label="Hide quick switches shorter than"
             className="w-32 accent-violet-500 cursor-pointer"
           />
-          <span className="text-violet-400 font-bold">{minLogThreshold}s</span>
+          <span className="text-violet-400 font-bold">{Math.round(minLogThreshold / 60)} min</span>
         </div>
 
         <div className="flex items-center gap-4 text-[var(--text-muted)]">
-          <span className="flex items-center gap-1.5 text-emerald-400">
+          <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            Live Focus Ticker
+            Live Day Timeline
           </span>
           <span className="text-[var(--border-glass)] hidden sm:inline">•</span>
           <span className="text-violet-400 hidden sm:inline">
-            💡 Click any node to add notes or expand tabs
+            💡 Click a browser bundle to expand tabs
           </span>
         </div>
       </div>
@@ -146,35 +138,35 @@ export const SCurveDemo: React.FC = () => {
                       <span className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
                         {log.appName}
                         {log.source === 'Browser' && (
-                          <span className="text-[10px] bg-cyan-500/20 text-cyan-400 px-1.5 py-0.5 rounded font-mono">
-                            Native Bridge
+                          <span className="text-[10px] bg-cyan-500/20 text-cyan-400 px-1.5 py-0.5 rounded font-medium">
+                            Browser Tabs
                           </span>
                         )}
                       </span>
                       <span className="text-[11px] font-mono text-[var(--text-muted)]">{log.startTime}</span>
                     </div>
 
-                    <div className="text-xs text-[var(--text-secondary)] font-mono line-clamp-1 mb-2">
+                    <div className="text-xs text-[var(--text-secondary)] line-clamp-1 mb-2">
                       {log.windowTitle}
                     </div>
 
-                    {/* Accordion Sub-Sessions */}
+                    {/* Grouped Browser Tabs */}
                     {log.subSessions && (
                       <div className="mt-2 pt-2 border-t border-[var(--border-glass)]">
                         <button
                           onClick={() => setExpandedAccordionId(expandedAccordionId === log.id ? null : log.id)}
-                          className="flex items-center justify-between w-full text-xs text-cyan-400 hover:text-cyan-300 font-mono"
+                          className="flex items-center justify-between w-full text-xs text-cyan-400 hover:text-cyan-300 font-medium cursor-pointer"
                         >
-                          <span>{log.subSessions.length} Tabs Visited</span>
+                          <span>{log.subSessions.length} Tabs Grouped</span>
                           {expandedAccordionId === log.id ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                         </button>
 
                         {expandedAccordionId === log.id && (
                           <div className="mt-2 space-y-1.5">
                             {log.subSessions.map((sub) => (
-                              <div key={sub.id} className="p-2 rounded bg-[var(--bg-glass)] border border-[var(--border-glass)] text-[11px] font-mono flex items-center justify-between">
+                              <div key={sub.id} className="p-2 rounded bg-[var(--bg-glass)] border border-[var(--border-glass)] text-[11px] flex items-center justify-between">
                                 <span className="text-[var(--text-secondary)] truncate max-w-[180px]">{sub.title}</span>
-                                <span className="text-[var(--text-muted)]">{Math.floor(sub.duration / 60)}m</span>
+                                <span className="text-[var(--text-muted)] font-mono">{Math.floor(sub.duration / 60)}m</span>
                               </div>
                             ))}
                           </div>
@@ -184,7 +176,7 @@ export const SCurveDemo: React.FC = () => {
 
                     {/* Notes Section */}
                     {log.notes && (
-                      <div className="mt-2 pt-2 border-t border-[var(--border-glass)] text-[11px] text-[var(--text-muted)] font-mono italic">
+                      <div className="mt-2 pt-2 border-t border-[var(--border-glass)] text-[11px] text-[var(--text-muted)] italic">
                         "{log.notes}"
                       </div>
                     )}

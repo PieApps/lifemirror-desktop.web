@@ -36,9 +36,9 @@ export const HeroSection: React.FC = () => {
       {/* Pill Badge */}
       <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-300 text-xs font-medium mb-8 backdrop-blur-md">
         <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-        <span className="font-semibold text-violet-400">1.0 Gold Master</span>
+        <span className="font-semibold text-violet-400">Version 1.5</span>
         <span className="text-[var(--text-muted)]">•</span>
-        <span>100% Local-First • Zero Cloud Telemetry • Proof of Craft</span>
+        <span>100% Private on Your Device • Free Forever</span>
       </div>
 
       {/* Main Title (Start With Why) */}
@@ -51,7 +51,7 @@ export const HeroSection: React.FC = () => {
 
       {/* Subtitle */}
       <p className="text-lg sm:text-xl text-[var(--text-secondary)] max-w-2xl mb-8 leading-relaxed font-normal">
-        Most productivity trackers monitor you like corporate surveillance, sending your window titles and private browsing to remote clouds. LifeMirror Desktop was born from a fundamental belief: <strong className="text-[var(--text-primary)]">your focus data belongs only to you</strong>. 100% offline, SQLCipher-encrypted, and zero subscriptions.
+        Most productivity trackers watch you like a surveillance tool—sending your open documents, websites, and daily habits to company servers. LifeMirror works quietly on your own computer: <strong className="text-[var(--text-primary)]">your focus history belongs only to you</strong>.
       </p>
 
       {/* CTA Buttons (Don't Make Me Think: Clear primary path + instant demo) */}
@@ -61,7 +61,7 @@ export const HeroSection: React.FC = () => {
           className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-600 text-white font-semibold text-base shadow-xl shadow-violet-600/30 hover:scale-[1.03] transition-all flex items-center justify-center gap-3 group"
         >
           <Download className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
-          <span>Download LifeMirror Free for {detectedOs}</span>
+          <span>Download Free for {detectedOs}</span>
         </a>
 
         <a
@@ -69,32 +69,32 @@ export const HeroSection: React.FC = () => {
           className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[var(--bg-glass)] border border-[var(--border-glass)] text-[var(--text-primary)] font-medium text-base hover:bg-[var(--bg-card-hover)] hover:border-violet-500/30 transition-all flex items-center justify-center gap-2"
         >
           <Sparkles className="w-5 h-5 text-cyan-400" />
-          <span>Explore S-Curve Demo</span>
+          <span>Try Interactive Timeline</span>
         </a>
       </div>
 
       {/* 3-Second Cognitive Clarity Subtext */}
-      <div className="text-xs text-[var(--text-muted)] font-mono mb-6">
-        ✓ 100% Free &amp; Open-Source (MIT) • No account • No credit card • Ultra-light (&lt;50MB RAM)
+      <div className="text-xs text-[var(--text-muted)] mb-6">
+        ✓ 100% Free &amp; Open-Source • No account • No credit card • Ready in 60 seconds
       </div>
 
       {/* Customer Reassurance Strip (Don't Make Me Think) */}
-      <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs font-mono text-[var(--text-muted)] mb-8">
+      <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs font-medium text-[var(--text-muted)] mb-8">
         <span className="flex items-center gap-1.5 text-emerald-400">
-          <Shield className="w-3.5 h-3.5" /> 100% Standalone (No Ollama Needed)
+          <Shield className="w-3.5 h-3.5" /> Works Out of the Box (No Setup)
         </span>
         <span className="text-[var(--border-glass)] hidden sm:inline">•</span>
         <span className="flex items-center gap-1.5 text-cyan-400">
-          <Cpu className="w-3.5 h-3.5" /> Ultra-Lightweight (&lt;50MB RAM)
+          <Cpu className="w-3.5 h-3.5" /> Featherlight &amp; Battery-Friendly
         </span>
         <span className="text-[var(--border-glass)] hidden sm:inline">•</span>
         <span className="flex items-center gap-1.5 text-violet-400">
-          <Lock className="w-3.5 h-3.5" /> Zero Cloud Telemetry
+          <Lock className="w-3.5 h-3.5" /> Never Leaves Your Computer
         </span>
       </div>
 
       {/* Ecosystem quick badges */}
-      <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[var(--text-muted)] mb-14">
+      <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-[var(--text-muted)] mb-14">
         <a
           href={APP_LINKS.ecosystem.chromeExtension}
           target="_blank"
@@ -103,7 +103,7 @@ export const HeroSection: React.FC = () => {
           className="hover:text-violet-400 hover:border-violet-500/40 transition-all flex items-center gap-2 px-3.5 py-2 sm:py-1.5 rounded-full bg-[var(--bg-glass)] border border-[var(--border-glass)] group"
         >
           <Globe className="w-3.5 h-3.5 text-violet-400 group-hover:scale-110 transition-transform" />
-          <span>Chrome Companion Extension</span>
+          <span>Browser Extension</span>
         </a>
         <a
           href={APP_LINKS.ecosystem.androidApp}
@@ -113,7 +113,7 @@ export const HeroSection: React.FC = () => {
           className="hover:text-emerald-400 hover:border-emerald-500/40 transition-all flex items-center gap-2 px-3.5 py-2 sm:py-1.5 rounded-full bg-[var(--bg-glass)] border border-[var(--border-glass)] group"
         >
           <Smartphone className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform" />
-          <span>Android Mobile App</span>
+          <span>Android App</span>
         </a>
         <a
           href={APP_LINKS.github.repo}
@@ -123,7 +123,7 @@ export const HeroSection: React.FC = () => {
           className="hover:text-[var(--text-primary)] hover:border-zinc-400 dark:hover:border-white/30 transition-all flex items-center gap-2 px-3.5 py-2 sm:py-1.5 rounded-full bg-[var(--bg-glass)] border border-[var(--border-glass)] group"
         >
           <Github className="w-3.5 h-3.5 text-zinc-400 group-hover:scale-110 transition-transform" />
-          <span>GitHub (MIT)</span>
+          <span>Open-Source Code</span>
         </a>
       </div>
 
@@ -137,27 +137,27 @@ export const HeroSection: React.FC = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
             </span>
-            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Active Session Monitored Natively</span>
+            <span className="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Live Focus Session</span>
           </div>
-          <span className="text-xs font-mono text-[var(--text-muted)] bg-[var(--bg-glass)] px-2.5 py-1 rounded-lg border border-[var(--border-glass)]">
-            SQLCipher Encrypted
+          <span className="text-xs text-[var(--text-muted)] bg-[var(--bg-glass)] px-2.5 py-1 rounded-lg border border-[var(--border-glass)]">
+            🔒 Saved Privately on Device
           </span>
         </div>
 
         <div className="flex items-center justify-between bg-[var(--bg-glass)] p-4 rounded-xl border border-[var(--border-glass)]">
           <div className="flex items-center gap-4 text-left">
             <div className="w-12 h-12 rounded-xl bg-violet-950/80 border border-violet-500/30 flex items-center justify-center text-xl font-bold text-violet-300">
-              💻
+              ✍️
             </div>
             <div>
-              <div className="text-[var(--text-primary)] font-semibold text-sm">Visual Studio Code</div>
-              <div className="text-xs text-[var(--text-muted)] font-mono">SCurveTimeline.tsx — lifemirror-desktop</div>
+              <div className="text-[var(--text-primary)] font-semibold text-sm">Notion — Project Brief</div>
+              <div className="text-xs text-[var(--text-muted)]">Q3 Launch Story &amp; Milestones</div>
             </div>
           </div>
 
           <div className="text-right">
             <div className="text-sm font-mono font-bold text-violet-400">{formatTime(activeSeconds)}</div>
-            <div className="text-[11px] text-[var(--text-muted)]">Continuous Focus (Standalone)</div>
+            <div className="text-[11px] text-[var(--text-muted)]">Deep Focus • Private to You</div>
           </div>
         </div>
       </div>

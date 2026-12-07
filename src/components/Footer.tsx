@@ -32,8 +32,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToPrivacy, onNavigateT
             </div>
             <span className="font-display font-bold text-base text-[var(--text-primary)]">LifeMirror Desktop</span>
           </a>
-          <p className="text-[var(--text-muted)] max-w-sm text-center md:text-left text-[11px] font-mono">
-            Privacy-first desktop focus tracker &amp; serpentine timeline utility. 100% offline. Zero telemetry. Works standalone (optional local AI).
+          <p className="text-[var(--text-muted)] max-w-sm text-center md:text-left text-xs">
+            Your private, offline space to see where your time goes. Works standalone — optional AI anytime.
           </p>
         </div>
 
@@ -107,14 +107,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToPrivacy, onNavigateT
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-[var(--border-glass)] font-mono text-[11px] text-[var(--text-muted)]">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-[var(--border-glass)] text-xs text-[var(--text-muted)]">
         <div className="flex items-center gap-1.5">
           <Lock className="w-3.5 h-3.5 text-emerald-400" />
-          <span>SQLCipher Encrypted Local Storage • Zero Remote Cloud Calls</span>
+          <span>Encrypted &amp; Stored Solely on Your Computer • Zero Cloud Calls</span>
         </div>
 
         <div>
-          MIT License • Built with Rust, Tauri 2.0 & React.
+          Free &amp; Open-Source (MIT License) • Built with care by PieApps
         </div>
       </div>
     </footer>

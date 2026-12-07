@@ -69,7 +69,7 @@ All database write transactions are encrypted at the page level using SQLCipher 
 LifeMirror is local-first by default. AI reflections and focus summaries are computed on your device via local Ollama models with zero external network traffic. If you choose to enable Cloud AI (Bring Your Own Key with Groq, OpenAI, or OpenRouter), data transmission is strictly opt-in and gated behind an explicit Privacy & Data Impact Review with a live payload preview. In Cloud mode: incognito sessions and excluded domains are strictly scrubbed, keystrokes/passwords/clipboard/screen captures are never transmitted, background idle loops are suspended to prevent accidental billing, and API keys can be permanently deleted with 1-click key revocation. You may also track 100% offline without AI.
 
 4. NATIVE OS FOCUS & DOMAIN EXCLUSION
-The native Tauri 2.0 Rust backend captures window titles and active application process names locally at <0.01% CPU ($T=0$). Activity logs are stored exclusively in your local encrypted SQLCipher database. User-defined domain and app exclusion lists allow instant suppression of tracking for sensitive portals (banking, health, intranets).
+The native desktop core notices active window titles and app names locally on your device while barely touching your CPU or battery. Activity logs are stored exclusively in your local encrypted database. User-defined domain and app exclusion lists allow instant suppression of tracking for sensitive portals (banking, health, intranets).
 
 5. COMPANION EXTENSION & INCOGNITO ISOLATION
 The LifeMirror Companion Browser Extension communicates with the desktop host exclusively via local Native Messaging (stdin/stdout). When Incognito Mode is toggled, active session caches are isolated to volatile memory and database writing is instantly suspended.
@@ -101,6 +101,9 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
       badgeColor: 'text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10',
       content: (
         <div className="space-y-4">
+          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300">
+            <strong>In Plain English:</strong> We have no servers, no accounts, and no trackers. Everything runs on your own computer—even with zero internet connection.
+          </div>
           <p className="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
             LifeMirror Desktop was designed from the ground up on a strict <strong className="text-[var(--text-primary)]">Zero-Cloud Guarantee</strong>. Unlike cloud-reliant productivity tools, LifeMirror Desktop operates entirely within your local computing environment.
           </p>
@@ -137,6 +140,9 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
       badgeColor: 'text-cyan-600 dark:text-cyan-400 border-cyan-500/30 bg-cyan-500/10',
       content: (
         <div className="space-y-4">
+          <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs text-cyan-700 dark:text-cyan-300">
+            <strong>In Plain English:</strong> Your timeline and journal are locked with strong encryption right on your drive, and only your computer holds the key.
+          </div>
           <p className="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
             Your personal data is encrypted before it ever touches your physical hard drive using <strong className="text-[var(--text-primary)]">SQLCipher AES-256 page-level encryption</strong>.
           </p>
@@ -167,6 +173,9 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
       badgeColor: 'text-violet-600 dark:text-violet-400 border-violet-500/30 bg-violet-500/10',
       content: (
         <div className="space-y-4">
+          <div className="p-3 rounded-xl bg-violet-500/10 border border-violet-500/20 text-xs text-violet-700 dark:text-violet-300">
+            <strong>In Plain English:</strong> AI is completely optional. On-device AI never leaves your computer, and if you connect your own cloud AI key, you see what&apos;s shared before anything is sent.
+          </div>
           <p className="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
             LifeMirror Desktop is <strong className="text-[var(--text-primary)]">private by default and local-first</strong>. AI configuration is strictly opt-in, non-blocking, and transparent.
           </p>
@@ -212,8 +221,11 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
       badgeColor: 'text-indigo-600 dark:text-indigo-400 border-indigo-500/30 bg-indigo-500/10',
       content: (
         <div className="space-y-4">
+          <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-700 dark:text-indigo-300">
+            <strong>In Plain English:</strong> LifeMirror only looks at which app window is active—and you can block banking, health, or private apps anytime.
+          </div>
           <p className="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
-            To provide continuous focus analytics and S-Curve timeline visualizer metrics, LifeMirror Desktop runs a low-resource background loop via its Rust/Tauri 2.0 core.
+            To provide continuous focus analytics and timeline metrics, LifeMirror Desktop runs a quiet, low-resource local loop.
           </p>
           <ul className="space-y-2 font-mono text-xs text-[var(--text-secondary)]">
             <li className="flex items-start gap-2 bg-[var(--bg-glass)] p-3 rounded-lg border border-[var(--border-glass)]">
@@ -247,8 +259,11 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
       badgeColor: 'text-amber-600 dark:text-amber-400 border-amber-500/30 bg-amber-500/10',
       content: (
         <div className="space-y-4">
+          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 dark:text-amber-300">
+            <strong>In Plain English:</strong> Turning on Private Pause Mode stops all recording immediately—and browser tabs never leave your computer.
+          </div>
           <p className="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
-            The optional LifeMirror Companion Web Extension communicates with the desktop app using Chrome/Firefox's standard <strong className="text-[var(--text-primary)]">Native Messaging Protocol</strong> over local stdio streams.
+            The optional LifeMirror Companion Web Extension communicates with the desktop app using Chrome/Firefox&apos;s standard <strong className="text-[var(--text-primary)]">Native Messaging Protocol</strong> over local streams.
           </p>
           <div className="bg-[var(--bg-glass)] p-4 rounded-xl border border-amber-500/25 font-mono text-xs text-[var(--text-secondary)] space-y-2">
             <div className="flex items-center gap-2 font-bold text-amber-600 dark:text-amber-400">
@@ -278,6 +293,9 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
       badgeColor: 'text-rose-600 dark:text-rose-400 border-rose-500/30 bg-rose-500/10',
       content: (
         <div className="space-y-4">
+          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-700 dark:text-rose-300">
+            <strong>In Plain English:</strong> Export your entire history whenever you like, or wipe it permanently with zero trace left behind.
+          </div>
           <p className="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
             We believe that <strong className="text-[var(--text-primary)]">your data belongs to you alone</strong>. LifeMirror Desktop provides built-in tools to manage, export, or destroy your recorded history at any time.
           </p>
@@ -311,6 +329,9 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
       badgeColor: 'text-purple-600 dark:text-purple-400 border-purple-500/30 bg-purple-500/10',
       content: (
         <div className="space-y-4">
+          <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs text-purple-700 dark:text-purple-300">
+            <strong>In Plain English:</strong> Zero ads, zero data brokers, and 100% open-source code that anyone can inspect.
+          </div>
           <p className="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
             LifeMirror Desktop does not monetize user data, sell analytics, or partner with advertising networks.
           </p>
@@ -369,7 +390,7 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
           LifeMirror Desktop Privacy Policy
         </h1>
         <p className="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed">
-          Detailed technical and legal breakdown of our 100% offline flight model, SQLCipher AES-256 local database encryption, optional on-device Ollama AI processing, and strict user data ownership.
+          Every promise in plain English, backed by transparent technical details on offline privacy, device encryption, optional AI, and your data ownership.
         </p>
 
         {/* Quick Action Buttons */}

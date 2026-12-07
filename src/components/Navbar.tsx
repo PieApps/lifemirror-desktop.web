@@ -31,14 +31,10 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, onNavigate
 
   const navLinks = [
     { id: 'why-lifemirror', label: 'Why LifeMirror' },
-    { id: 'comparison', label: 'Compare' },
-    { id: 'timeline-demo', label: 'Timeline' },
+    { id: 'timeline-demo', label: 'How It Works' },
     { id: 'features', label: 'Features' },
-    { id: 'ai-experience', label: 'AI (Optional)' },
     { id: 'privacy', label: 'Privacy' },
-    { id: 'pricing', label: 'Pricing' },
     { id: 'faq', label: 'FAQ' },
-    { id: 'downloads', label: 'Downloads' },
   ];
 
   return (
@@ -69,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, onNavigate
         </a>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden lg:flex items-center gap-6 text-sm font-medium text-[var(--text-secondary)]">
+        <div className="hidden lg:flex items-center gap-7 text-sm font-medium text-[var(--text-secondary)]">
           {navLinks.map((link) => (
             <a
               key={link.id}

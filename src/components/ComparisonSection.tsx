@@ -34,117 +34,117 @@ interface ComparisonRow {
 
 const COMPARISON_DATA: ComparisonRow[] = [
   {
-    dimension: 'Data Privacy & Storage',
+    dimension: 'Where Your Data Lives',
     category: 'Privacy',
     cloudTrackers: {
-      text: 'Remote Cloud (AWS/GCP)',
+      text: 'Uploaded to Company Servers',
       status: 'bad',
-      subtext: 'Your document names, private repo titles & URLs are stored on external company servers.',
+      subtext: 'Your document titles, open apps, and websites are stored on remote company servers.',
     },
     screenRecorders: {
       text: 'Cloud / Hybrid Sync',
       status: 'bad',
-      subtext: 'Continuous video/screen frames stored and indexed remotely.',
+      subtext: 'Continuous screen frames and recordings stored and indexed externally.',
     },
     lifeMirror: {
-      text: '100% Local SQLCipher Encryption',
+      text: '100% On Your Computer',
       status: 'good',
-      subtext: '0 bytes leave your machine. Page-level OpenSSL encrypted database on your disk.',
+      subtext: 'Locked safely on your own drive with device-only encryption. Nothing is ever uploaded.',
     },
   },
   {
-    dimension: 'Network Exposure',
+    dimension: 'Background Connections',
     category: 'Security',
     cloudTrackers: {
-      text: 'Background Telemetry & Open Ports',
+      text: 'Always Phoning Home',
       status: 'bad',
-      subtext: 'Continuous outbound network calls or localhost HTTP/WebSocket sockets.',
+      subtext: 'Continuous background uploads and hidden tracking connections.',
     },
     screenRecorders: {
-      text: 'Heavy Outbound Cloud Syncing',
+      text: 'Heavy Cloud Syncing',
       status: 'bad',
-      subtext: 'Constant high-bandwidth network uploads for AI processing.',
+      subtext: 'Constant background uploads to process your activity in the cloud.',
     },
     lifeMirror: {
-      text: 'Zero Open Network Sockets',
+      text: 'Completely Offline',
       status: 'good',
-      subtext: 'Browser tabs sync securely via Chrome Native Messaging stdio pipes (no open ports).',
+      subtext: 'No background tracking calls or open connections. Browser tabs sync directly on your device.',
     },
   },
   {
-    dimension: 'AI Processing',
-    category: 'AI & Local',
+    dimension: 'AI & Insights',
+    category: 'Control',
     cloudTrackers: {
-      text: 'Third-Party Cloud APIs',
+      text: 'Sent to Third-Party AI',
       status: 'bad',
-      subtext: 'Personal activities passed to external LLM servers for analysis.',
+      subtext: 'Your daily activity is sent to external AI servers for analysis.',
     },
     screenRecorders: {
-      text: 'Proprietary Cloud LLMs',
+      text: 'Requires Cloud AI Subscriptions',
       status: 'bad',
-      subtext: 'Requires continuous internet connection & cloud inference subscriptions.',
+      subtext: 'Depends on paid remote AI servers and an active internet connection.',
     },
     lifeMirror: {
-      text: 'On-Demand Local AI (Default) or Zero AI',
+      text: 'Works Without AI (Optional Later)',
       status: 'good',
-      subtext: 'Decoupled ingestion (<0.01% CPU) with on-demand local inference. Zero fan noise, all-day battery life, and complete offline dormancy.',
+      subtext: 'Runs smoothly with zero AI out of the box—or turn on private on-device AI only when you ask.',
     },
   },
   {
-    dimension: 'Mindset & Tone',
-    category: 'User Experience',
+    dimension: 'How It Feels to Use',
+    category: 'Experience',
     cloudTrackers: {
-      text: 'Punitive "Productivity Scores"',
+      text: 'Guilt-Inducing "Scores"',
       status: 'bad',
-      subtext: 'Guilt-inducing percentages that label tools as strictly "productive" or "unproductive".',
+      subtext: 'Robotic percentages that judge every app as strictly "productive" or "bad".',
     },
     screenRecorders: {
-      text: 'Passive Surveillance Archive',
+      text: 'Endless Video Archive',
       status: 'neutral',
-      subtext: 'Unstructured video timeline of raw screen recordings.',
+      subtext: 'A raw recording of everything on your screen that feels like surveillance.',
     },
     lifeMirror: {
-      text: 'The Living Mirror & Behavioral Gravity',
+      text: 'A Calm, Honest Daily Story',
       status: 'good',
-      subtext: 'Serpentine S-curve story, Horizon Bar (Build/Lookup/Drift), Intention vs. Reality alignment, and transition gravity (Bridges, Triggers & Tipping Points) instead of guilt leaderboards.',
+      subtext: 'A visual timeline of your day, gentle intention check-ins, and clear habit insights—never guilt leaderboards.',
     },
   },
   {
-    dimension: 'System Footprint',
+    dimension: 'Speed & Battery',
     category: 'Performance',
     cloudTrackers: {
-      text: 'Heavy Electron Bloat (400–800MB RAM)',
+      text: 'Heavy Background App',
       status: 'bad',
-      subtext: 'Resource-heavy background processes that drain laptop battery.',
+      subtext: 'Uses hundreds of megabytes of memory and drains laptop battery.',
     },
     screenRecorders: {
-      text: 'High GPU & Disk Overhead',
+      text: 'High Battery & Disk Drain',
       status: 'bad',
-      subtext: 'Continuous screen encoding hogs battery and writes gigabytes of video.',
+      subtext: 'Continuous video recording fills hard drive space and heats up your laptop.',
     },
     lifeMirror: {
-      text: 'Native Rust + Tauri 2.0 (<50MB RAM)',
+      text: 'Featherlight & Quiet',
       status: 'good',
-      subtext: 'Starts in 200ms, <0.01% CPU passive tracking, zero fan spin with on-demand AI, and all-day battery life.',
+      subtext: 'Opens in a blink, sips battery all day, and never spins up your laptop fans.',
     },
   },
   {
-    dimension: 'Cost & Licensing',
-    category: 'Pricing',
+    dimension: 'Price & Ownership',
+    category: 'Cost',
     cloudTrackers: {
       text: '$120 – $240 / year subscription',
       status: 'bad',
-      subtext: 'Recurring monthly paywalls, mandatory account signups, and credit cards.',
+      subtext: 'Monthly paywalls, mandatory accounts, and credit card signups.',
     },
     screenRecorders: {
       text: '$240+ / year subscription',
       status: 'bad',
-      subtext: 'High recurring SaaS fees for cloud compute.',
+      subtext: 'Expensive ongoing fees just to access your own history.',
     },
     lifeMirror: {
-      text: '$0 Free & Open-Source (MIT)',
+      text: '$0 Free Forever',
       status: 'good',
-      subtext: 'No accounts, no paywalls, no corporate lock-in. Supported voluntarily by community.',
+      subtext: 'No accounts, no paywalls, and open-source so anyone can verify our promises.',
     },
   },
 ];
@@ -156,38 +156,38 @@ export const ComparisonSection: React.FC = () => {
     <section id="comparison" className="py-24 px-6 max-w-7xl mx-auto border-t border-[var(--border-glass)]">
       {/* Header (Start With Why) */}
       <div className="max-w-3xl mx-auto text-center mb-12">
-        <span className="text-xs font-mono uppercase tracking-widest text-violet-400 font-semibold flex items-center justify-center gap-1.5 mb-3">
+        <span className="text-xs uppercase tracking-widest text-violet-400 font-semibold flex items-center justify-center gap-1.5 mb-3">
           <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
           The Privacy-First Difference
         </span>
         <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--text-primary)] mb-5">
-          Why Switch to LifeMirror Desktop?
+          Why Switch to LifeMirror?
         </h2>
         <p className="text-[var(--text-secondary)] text-base sm:text-lg leading-relaxed">
-          Most productivity tools monitor you like corporate spyware, sending your window titles, private code repositories, and browsing history to remote cloud servers. LifeMirror was built on a simple guarantee: <strong className="text-[var(--text-primary)]">your focus data stays on your machine, always.</strong>
+          Most time trackers store your open documents, websites, and work habits on remote servers. LifeMirror was built on one clear promise: <strong className="text-[var(--text-primary)]">your focus history stays on your computer, always.</strong>
         </p>
       </div>
 
       {/* Don't Make Me Think: 3-Second Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mb-10 text-left">
         <div className="p-4 rounded-xl bg-rose-500/5 border border-rose-500/15">
-          <div className="text-xs font-mono font-bold text-rose-400 uppercase tracking-wider mb-1">Cloud Trackers</div>
-          <div className="text-sm font-semibold text-[var(--text-primary)] mb-1">Corporate Cloud Telemetry</div>
-          <p className="text-xs text-[var(--text-muted)]">Keystrokes &amp; URLs stored on company AWS servers • $120–$240/yr recurring fees.</p>
+          <div className="text-xs font-bold text-rose-400 uppercase tracking-wider mb-1">Cloud Trackers</div>
+          <div className="text-sm font-semibold text-[var(--text-primary)] mb-1">Sent to Company Servers</div>
+          <p className="text-xs text-[var(--text-muted)]">App titles &amp; websites uploaded to external servers • $120–$240/yr fees.</p>
         </div>
 
         <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/15">
-          <div className="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-1">Screen Recorders</div>
+          <div className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">Screen Recorders</div>
           <div className="text-sm font-semibold text-[var(--text-primary)] mb-1">Heavy Video Archives</div>
-          <p className="text-xs text-[var(--text-muted)]">Gigabytes of video overhead • Continuous GPU battery drain • Cloud AI processing.</p>
+          <p className="text-xs text-[var(--text-muted)]">Gigabytes of video • Drains laptop battery • Paid cloud AI subscriptions.</p>
         </div>
 
         <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 ring-1 ring-emerald-500/20">
-          <div className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+          <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
             <Check className="w-3.5 h-3.5" /> LifeMirror Desktop
           </div>
-          <div className="text-sm font-semibold text-[var(--text-primary)] mb-1">100% Local Sovereignty</div>
-          <p className="text-xs text-[var(--text-secondary)]">SQLCipher encrypted on disk • Zero open network ports • $0 Free &amp; Open-Source (MIT).</p>
+          <div className="text-sm font-semibold text-[var(--text-primary)] mb-1">100% Yours, On Your Device</div>
+          <p className="text-xs text-[var(--text-secondary)]">Encrypted on your own drive • Works offline • $0 Free Forever.</p>
         </div>
       </div>
 
@@ -385,8 +385,8 @@ export const ComparisonSection: React.FC = () => {
 
       {/* Trust Quote / Micro-CTA */}
       <div className="mt-12 text-center">
-        <p className="text-xs font-mono text-[var(--text-muted)]">
-          🔒 Certified Zero-Telemetry Architecture • Open-Source MIT License • Completely Free Forever
+        <p className="text-xs text-[var(--text-muted)]">
+          🔒 Verified 100% Offline • Open-Source &amp; Transparent • Completely Free Forever
         </p>
       </div>
     </section>

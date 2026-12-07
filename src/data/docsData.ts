@@ -14,92 +14,74 @@ export const DOCS_ARTICLES: DocArticle[] = [
     category: 'User',
     content: `# 🖥️ LifeMirror Desktop: User Guide
 
-LifeMirror Desktop turns your raw daily computer activity logs into a serpentine scrollable timeline with continuous focus metrics, distraction defense, and on-demand local AI reflections.
+LifeMirror Desktop turns your daily computer time into a calm, visual timeline with gentle distraction protection and optional private AI summaries.
 
-- **GitHub Repository**: [PieApps/lifemirror-desktop](${APP_LINKS.github.repo})
-- **Releases**: [Latest Releases & Binaries](${APP_LINKS.github.releases})
-
----
-
-## 1. Installation
-
-\`\`\`bash
-# Clone the repository and run locally
-git clone ${APP_LINKS.github.repo}.git
-cd lifemirror-desktop
-npm install
-npm run tauri dev
-\`\`\`
+- **Releases & Installers**: [Download Latest Version](${APP_LINKS.github.releases})
+- **Open-Source Repository**: [PieApps/lifemirror-desktop](${APP_LINKS.github.repo})
 
 ---
 
-## 2. Chrome Extension & Browser Reflection
+## 1. Quick Installation
 
-The LifeMirror Chrome extension operates in **dual modes**:
-- **Standalone In-Browser Mode**: Works immediately out-of-the-box inside Chrome without requiring the desktop application. Includes a dedicated **Chrome Side Panel** featuring a 24-hour focus rhythm heat-strip, top domain breakdown with animated progress bars, automated page descriptions (\`<meta name="description">\`), smart auto-tags (\`💻 Dev\`, \`📚 Docs\`, \`🎬 Media\`), and a 1-click easy revise popover.
-- **Desktop Sync Mode**: Automatically syncs active web browsing sessions, page descriptions, and category tags directly into the local LifeMirror Desktop application via Chrome's secure **Native Messaging API** (stdio pipes, zero open ports).
-
-### Installation Options
-- **Official Web Store**: Install directly from the [Chrome Web Store](${APP_LINKS.ecosystem.chromeExtension}). Supported on Chrome, Brave, Edge, Arc, Opera, and Vivaldi.
-- **Developer / Unpacked Mode**:
-  1. Open Chrome and navigate to \`chrome://extensions/\`.
-  2. Enable **Developer Mode** (top right toggle).
-  3. Click **Load unpacked** and select \`companion-extension/\`.
-  4. (Optional for Desktop sync) Run \`npm run install-host\` to register the native messaging host manifest.
+1. Download the installer for Windows (.exe), macOS (.dmg), or Linux (.deb / AppImage) from the Downloads section above.
+2. Open the app. Your private focus timeline begins automatically—no account, credit card, or setup required.
 
 ---
 
-## 3. Local AI Processing Modes
+## 2. Browser Companion Extension (Optional)
 
-LifeMirror Desktop decouples passive focus tracking ($T=0$ in native Rust at <0.01% CPU) from heavy LLM inference:
+The LifeMirror Browser Extension works in **two helpful modes**:
+- **Standalone in Your Browser**: Works immediately inside Chrome, Brave, Edge, Arc, Opera, or Vivaldi. Gives you a Side Panel with your 24-hour focus rhythm, top sites, and quick tags.
+- **Desktop Sync**: Automatically groups visited tabs cleanly into your LifeMirror Desktop timeline—using your browser's built-in local messaging with zero internet uploads.
 
-- **On-Demand Intelligence (Default & Recommended)**:
-  - Background forward passes (60s memory sync & 10min idle reflections) are paused.
-  - Eliminates laptop fan spin, thermal throttling, and battery drain.
-  - Local AI only computes when explicitly summoned: clicking **Reflect with AI**, entering chat queries, or triggering context resumption.
-- **Continuous Background Mode**:
-  - Automatically runs periodic 60s memory embedding syncs and 10min idle reflections in the background.
-  - Features an automated **3-minute boot grace period** so OS startup completes without CPU/GPU contention.
-  - Ideal for plugged-in desktop PCs with dedicated GPUs.
-- **Fail-Fast Circuit Breaker & Offline Dormancy**:
-  - If Ollama is offline or uninstalled, LifeMirror performs a sub-second (600ms) health check and remains completely dormant.
-  - Zero background socket retry storms, zero UI freezing, and zero unnecessary battery draw.
+### Installing the Extension
+- Install in one click from the [Chrome Web Store](${APP_LINKS.ecosystem.chromeExtension}).
 
 ---
 
-## 4. Privacy, Domain Exclusion & Physical Erasure
+## 3. Choosing Your AI Mode (Optional)
 
-- **Smart Idle & Passive Window Guard**: Automatically pauses and trims unattended windows (300s general / 900s browser & static file managers) so stepping away from your desk never inflates work hours.
-- **Domain Exclusion**: Configure domain rules in Settings to completely suppress tracking on sensitive portals (e.g. banking, healthcare, internal VPNs). Excluded domains are also filtered out of all Living Mirror behavioral insights.
-- **Physical Erasure**: Deleting activity records enforces \`PRAGMA secure_delete = ON\` with WAL checkpoint truncation to physically overwrite unallocated disk blocks.
-- **Incognito Isolation**: Instantly suspends all database writes and isolates sessions to volatile memory.
+LifeMirror works completely standalone with zero AI. Whenever you want automated summaries, pick the mode that fits your computer:
 
----
-
-## 5. Knowledge Vault & Autonomous LLM Wiki
-
-- **100% Local & Obsidian-Compatible**: Stores notes directly in \`~/Documents/LifeMirror Vault/\` using standard Markdown and YAML frontmatter. Open and edit in Obsidian, Logseq, or VS Code with 1 click.
-- **3-Tier Periodic Notes Hierarchy**:
-  - 🗓️ **Monthly Review** (\`periodic/monthly_YYYY-MM.md\`): Executive synthesis linking strictly to Weekly reviews with zero micro-session noise.
-  - 📅 **Weekly Review** (\`periodic/weekly_YYYY-Www.md\`): Summarizes productivity, active hours, and links strictly to 7 Daily reviews.
-  - ☀️ **Daily Review** (\`periodic/daily_YYYY-MM-DD.md\`): Summarizes focus and links to curated key work sessions (>2m) with human-readable titles.
-- **Executive KPI Dashboard Strips**: Renders high-contrast tiles (Active Time, Top Project, Review Horizon, Coverage) and interactive breadcrumb navigation for instant 1-click drill-up.
-- **Session Activity Drawer**: Click any activity block on your timeline to compile deep-work markdown notes, run 1-click AI enrichment, edit inline, or move to \`.trash/\`.
-- **Fluid Resizable Sidepanels**: Draggable splitter bars (\`cursor-col-resize\`) let you smoothly adjust sidebar widths with persistent settings.
+- **On-Demand Private AI (Default & Recommended)**:
+  - Runs 100% offline on your device via Ollama.
+  - Stays asleep in the background so your laptop stays quiet and battery-friendly.
+  - Only computes when you click **Reflect with AI** or ask a question.
+- **Your Own Cloud AI Account (Optional)**:
+  - Connect Groq, OpenAI, or OpenRouter with zero extra downloads.
+  - Always shows a live preview of what will be shared first, and automatically strips out private sessions and excluded websites.
+- **Always-On Desktop Mode**:
+  - Best for plugged-in desktop PCs with dedicated graphics. Waits 3 minutes after startup so your computer boots quickly, then updates summaries automatically.
 
 ---
 
-## 6. 1.0 Gold Master: Keyboard Instrument & Proof of Craft
+## 4. Privacy, Hidden Sites & Private Pause
 
-- **🌊 Living S-Curve River Timeline**: The active moment pulses with harmonic dual-wave ripples (\`animate-ping\` / \`animate-pulse\`) and a live \`FLOWING · {duration}\` status badge ticking up second-by-second.
-- **🎹 Keyboard Instrument Haptics**: Glide through your day with \`J\` / \`K\`, inspect with \`Space\`, dismiss with \`Escape\`, and toggle the Web Audio acoustic synthesizer with \`⌘M\` (\`[ 🔊 / 🔇 ]\`).
-- **🧘 Zen Sanctum (\`⌘D\`)**: Enter a distraction-free, fullscreen flow state with a floating ambient intention HUD capsule.
-- **⚡ Universal ⌘K Celestial Spotlight**: Access search, historical episodes, and quick actions from anywhere in the app with keyboard execution.
-- **🪞 The Living Mirror & Behavioral Gravity (100% Offline)**: Replaces vanity productivity scores with a clean **Horizon Bar** (\`Build / Lookup / Drift\`) and 14-day pattern cards—surfacing your **Golden Window**, **Craft Bridges** (docs/repos that keep you in flow), **Streak Triggers**, and site **Tipping Points** (computed locally in SQL while respecting excluded domains and after-hours rest).
-- **🌅 Morning Prelude & Golden Window Whispers**: Start with clear intention using 1-click presets (\`⚡ Deep Architecture Refactor\`, \`🎨 Design & Polish UI\`, \`🐛 Bug Triage & Hardening\`, \`📝 Writing & Strategy\`) paired with your personal peak focus window.
-- **🌅 Evening Epilogue & 🌟 The Friday Afternoon Tapestry**: Golden-hour closure with **Intention vs. Reality** alignment, **Tomorrow's 1% Shift**, and 7-day weekly opus playback reels.
-- **📸 Proof of Craft Flow Postcards**: 1-click export of breathtaking 1200x675 2x Retina dark-mode visual artifacts with clipboard copy and PNG download.
-- **🛡️ 1-Click Privacy Scalpel**: Instantly exclude domains and scrub logs directly from the Session Drawer header and journey rows.
+- **Smart Break Detection**: Automatically trims unattended desk time so lunch breaks or stepping away never inflate your focus hours.
+- **Hidden Websites**: Add banking, healthcare, or personal portals to your exclusion list in Settings—or hide any site in 1 click directly from your timeline.
+- **Permanent Erasure**: Anything you delete is overwritten permanently on your drive.
+- **Private Pause (Incognito) Mode**: Pauses all recording in one click so nothing is saved to your history.
+
+---
+
+## 5. Personal Knowledge Vault & Daily Notes
+
+- **100% Local & Obsidian-Friendly**: Saves clean Markdown notes in ~/Documents/LifeMirror Vault/ so you can open them in Obsidian, Logseq, or any text editor with one click.
+- **3-Tier Periodic Reviews**:
+  - 🗓️ **Monthly Review**: Big-picture momentum linking cleanly to your Weekly reviews.
+  - 📅 **Weekly Review**: Celebrates your week and links cleanly to your 7 Daily reviews.
+  - ☀️ **Daily Review**: Summarizes your day and links to key focus sessions (over 2 minutes).
+- **Session Drawer**: Click any block on your timeline to write notes, summarize with AI, or archive to Trash.
+
+---
+
+## 6. Mindful Rituals & Shortcuts
+
+- **🎹 Easy Keyboard Navigation**: Glide through your day with J / K, inspect with Space, dismiss with Escape, and toggle gentle sounds with ⌘M.
+- **🧘 Zen Mode (⌘D)**: Full-screen focus view showing only your current goal.
+- **⚡ Quick Command Bar (⌘K)**: Search and jump anywhere in seconds.
+- **🌅 Morning & Evening Check-ins**: Start with a clear intention aligned with your best focus hours, and wrap up with a gentle reflection.
+- **📸 Proof of Craft Postcards**: Export clean summary cards of your best focus days to save or share.
 `
   },
   {
@@ -112,11 +94,27 @@ LifeMirror Desktop uses a local-first architecture combining Tauri 2.0 (Rust bac
 
 ---
 
+## Building from Source (Contributors)
+
+\`\`\`bash
+git clone ${APP_LINKS.github.repo}.git
+cd lifemirror-desktop
+npm install
+npm run tauri dev
+\`\`\`
+
+For unpacked Chrome extension development:
+1. Open \`chrome://extensions/\` and enable **Developer Mode**.
+2. Click **Load unpacked** and select \`companion-extension/\`.
+3. Run \`npm run install-host\` to register the native messaging host manifest.
+
+---
+
 ## Ingestion vs. Inference Decoupling
 
 LifeMirror separates passive focus tracking from heavy LLM inference:
 
-1. **Passive Ingestion ($T=0$)**:
+1. **Passive Ingestion (T = 0)**:
    - Native OS poller (Wayland, Win32, macOS) queries active window focus every 1 second.
    - Chrome Native Messaging host streams tab transitions over stdin stdio pipe (4-byte length prefix).
    - CPU utilization remains below 0.01% with zero open network sockets.
@@ -164,18 +162,18 @@ PRAGMA wal_checkpoint(TRUNCATE);
 
 ---
 
-## Serpentine S-Curve Bézier Calculus
+## Serpentine S-Curve Bézier Math
 
 Cubic Bézier curve segments sweep alternating left and right margins down the page:
-$$y = (i + 0.5) \\times \\text{rowHeight}$$
-$$x = (i \\pmod 2 == 0) ? \\text{width} \\times 0.875 : \\text{width} \\times 0.125$$
+- \`y = (i + 0.5) * rowHeight\`
+- \`x = (i % 2 === 0) ? width * 0.875 : width * 0.125\`
 
 ---
 
 ## Knowledge Vault Engine (\`vault.rs\`)
 
 - **Safe Path Traversal Protection**: \`sanitize_relative_path\` rejects \`..\` segments, null bytes, and empty inputs. \`resolve_safe_vault_path\` verifies canonicalized target paths strictly reside within the canonical vault root, neutralizing symlink escape vulnerabilities.
-- **Progressive Periodic Rollups**: \`compile_period_note\` generates strict 3-tier periodic notes hierarchy (Monthly $\\rightarrow$ Weekly $\\rightarrow$ Daily $\\rightarrow$ Curated Sessions), preventing cognitive fatigue.
+- **Progressive Periodic Rollups**: \`compile_period_note\` generates strict 3-tier periodic notes hierarchy (Monthly → Weekly → Daily → Curated Sessions), preventing cognitive fatigue.
 - **Scheme Whitelist**: External URLs inside notes are restricted to \`http:\` and \`https:\`. Dangerous URI protocols (\`file:\`, \`javascript:\`) are blocked.
 - **Atomic Reference Scrubbing**: \`delete_vault_file\` stages items in \`.trash/\` and scrubs all direct and aliased wikilinks (\`[[target|alias]]\`) across the vault.
 `

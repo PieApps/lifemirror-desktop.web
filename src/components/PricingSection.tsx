@@ -13,10 +13,10 @@ import {
 import { APP_LINKS } from '../constants/links';
 
 const HIGHLIGHT_STATS = [
-  { label: 'License', value: 'MIT Open-Source' },
-  { label: 'Cost', value: '$0 Free' },
-  { label: 'Telemetry', value: '0%' },
-  { label: 'Feature Paywalls', value: 'None' },
+  { label: 'License', value: 'Open-Source (MIT)' },
+  { label: 'Price', value: '$0 Forever' },
+  { label: 'Tracking', value: 'Zero' },
+  { label: 'Paywalls', value: 'None' },
 ];
 
 export const PricingSection: React.FC = () => {
@@ -75,14 +75,14 @@ export const PricingSection: React.FC = () => {
             {/* Included Feature List */}
             <div className="space-y-3.5 border-t border-[var(--border-glass)] pt-6 pb-2 text-sm text-[var(--text-secondary)]">
               {[
-                'Full LifeMirror Desktop app access (Windows, macOS, Linux)',
-                '100% Offline SQLCipher encrypted local database',
-                '100% Standalone operation (no Ollama or AI required)',
-                'Optional pluggable AI: On-Device (Ollama) or Cloud (BYOK)',
-                'Active Interdiction Shield & regex focus blocking',
-                'Chrome Companion Extension & Native Host bridge',
-                'One-click Incognito protocol & memory wipe',
-                'Full source code available under MIT License',
+                'Full LifeMirror Desktop app for Windows, macOS, and Linux',
+                'Encrypted private storage right on your own computer',
+                'Works completely standalone — zero AI setup required',
+                'Optional AI: run privately on your device or connect your own account',
+                'Focus Shield to pause distracting apps and websites',
+                'Browser extension sync for Chrome, Brave, Edge, and Arc',
+                'One-click Private Pause Mode & instant history wipe',
+                '100% open-source code anyone can inspect (MIT License)',
               ].map((feat) => (
                 <div key={feat} className="flex items-center gap-3">
                   <Check className="w-4 h-4 text-emerald-400 flex-shrink-0" />
@@ -98,10 +98,10 @@ export const PricingSection: React.FC = () => {
               className="w-full py-4 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold text-sm shadow-xl shadow-violet-600/25 transition-all flex items-center justify-center gap-2 group"
             >
               <Download className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
-              <span>Download LifeMirror Desktop Free</span>
+              <span>Download LifeMirror Free</span>
             </a>
-            <p className="text-center text-[11px] font-mono text-[var(--text-muted)] mt-2.5">
-              Runs on any PC or Mac (&lt;50MB RAM). Zero AI setup required.
+            <p className="text-center text-xs text-[var(--text-muted)] mt-2.5">
+              Runs smoothly on any PC or Mac. Zero AI setup required.
             </p>
           </div>
         </div>
