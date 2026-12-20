@@ -38,7 +38,7 @@ export const HeroSection: React.FC = () => {
         <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
         <span className="font-semibold text-violet-400">Version 1.5</span>
         <span className="text-[var(--text-muted)]">•</span>
-        <span>100% Private on Your Device • Free Forever</span>
+        <span>100% Private on Your Device • Source-Available</span>
       </div>
 
       {/* Main Title (Start With Why) */}
@@ -83,7 +83,7 @@ export const HeroSection: React.FC = () => {
 
       {/* 3-Second Cognitive Clarity Subtext */}
       <div className="text-xs text-[var(--text-muted)] mb-6">
-        ✓ 100% Free &amp; Open-Source • No account • No credit card • Ready in 60 seconds
+        ✓ Source-Available &amp; Publicly Auditable • No account • No credit card • Ready in 60 seconds
       </div>
 
       {/* Customer Reassurance Strip (Don't Make Me Think) */}
@@ -131,7 +131,7 @@ export const HeroSection: React.FC = () => {
           className="hover:text-[var(--text-primary)] hover:border-zinc-400 dark:hover:border-white/30 transition-all flex items-center gap-2 px-3.5 py-2 sm:py-1.5 rounded-full bg-[var(--bg-glass)] border border-[var(--border-glass)] group"
         >
           <Github className="w-3.5 h-3.5 text-zinc-400 group-hover:scale-110 transition-transform" />
-          <span>Open-Source Code</span>
+          <span>Public Source Code</span>
         </a>
       </div>
 

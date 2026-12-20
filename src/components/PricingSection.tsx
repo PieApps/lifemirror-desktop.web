@@ -13,10 +13,10 @@ import {
 import { APP_LINKS } from '../constants/links';
 
 const HIGHLIGHT_STATS = [
-  { label: 'License', value: 'Open-Source (MIT)' },
-  { label: 'Price', value: '$0 Forever' },
+  { label: 'License', value: 'Source-Available' },
+  { label: 'Personal Builds', value: '$0' },
   { label: 'Tracking', value: 'Zero' },
-  { label: 'Paywalls', value: 'None' },
+  { label: 'Cloud Lock-in', value: 'None' },
 ];
 
 export const PricingSection: React.FC = () => {
@@ -27,19 +27,18 @@ export const PricingSection: React.FC = () => {
       <div className="mb-12">
         <span className="text-xs font-mono uppercase tracking-widest text-violet-400 font-semibold flex items-center justify-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          100% Free &amp; Open-Source
+          Source-Available &amp; Publicly Auditable
         </span>
         <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--text-primary)] mt-3 mb-4">
-          Zero Paywalls. Community Supported.
+          No Subscriptions. Honest Licensing.
         </h2>
         <p className="text-[var(--text-secondary)] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-          LifeMirror Desktop is completely free to download, use, and inspect.
-          We build with a local-first philosophy: your data belongs to you, and privacy tools shouldn&apos;t be behind monthly subscriptions.
-          If LifeMirror Desktop brings value to your daily focus, consider buying us a coffee or sponsoring on GitHub!
+          LifeMirror Desktop&apos;s source code is public on GitHub so anyone can audit our privacy claims and compile from source for personal use.
+          Official pre-built bundles and commercial licenses fund ongoing cross-platform maintenance under <code className="font-mono">EULA.md</code>.
         </p>
       </div>
 
-      {/* Open-Source Highlights Bar */}
+      {/* Licensing Highlights Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto mb-14">
         {HIGHLIGHT_STATS.map(({ label, value }) => (
           <div key={label} className="p-4 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-glass)] text-center">
@@ -52,7 +51,7 @@ export const PricingSection: React.FC = () => {
       {/* Dual Cards Grid: Free Edition + Community Support */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto text-left">
 
-        {/* Card 1: Community Edition (Free Forever) */}
+        {/* Card 1: Personal Source Builds */}
         <div className="glass-card p-8 sm:p-10 border border-[var(--border-glass)] relative flex flex-col justify-between">
           <div>
             {/* Badge */}
@@ -65,10 +64,10 @@ export const PricingSection: React.FC = () => {
             <div className="mb-6">
               <div className="flex items-baseline gap-2 mb-2">
                 <span className="text-5xl font-extrabold text-[var(--text-primary)]">$0</span>
-                <span className="text-sm font-mono text-[var(--text-muted)]">/ free forever</span>
+                <span className="text-sm font-mono text-[var(--text-muted)]">/ personal source builds</span>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-                Unlimited personal &amp; commercial use. Every core capability unlocked out of the box.
+                Audit the code, verify privacy guarantees, and compile from source for personal, educational, or evaluation use under <code className="font-mono">LICENSE.md</code>.
               </p>
             </div>
 
@@ -82,7 +81,7 @@ export const PricingSection: React.FC = () => {
                 'Focus Shield to pause distracting apps and websites',
                 'Browser extension sync for Chrome, Brave, Edge, and Arc',
                 'One-click Private Pause Mode & instant history wipe',
-                '100% open-source code anyone can inspect (MIT License)',
+                'Publicly auditable codebase anyone can inspect (Source-Available)',
               ].map((feat) => (
                 <div key={feat} className="flex items-center gap-3">
                   <Check className="w-4 h-4 text-emerald-400 flex-shrink-0" />
@@ -201,7 +200,7 @@ export const PricingSection: React.FC = () => {
 
           <div className="pt-4 mt-6 border-t border-[var(--border-glass)] flex items-center gap-2 text-xs text-[var(--text-muted)]">
             <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 shrink-0" />
-            <span>Contributions go directly toward maintaining open-source, private software.</span>
+            <span>Contributions go directly toward maintaining local-first, private software.</span>
           </div>
         </div>
       </div>

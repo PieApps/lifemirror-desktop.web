@@ -77,8 +77,8 @@ The LifeMirror Companion Browser Extension communicates with the desktop host ex
 6. USER DATA OWNERSHIP, EXPORT & TOTAL PURGE
 You maintain complete ownership of all generated data. LifeMirror Desktop provides 1-click JSON and SQLite database exports. Triggering a Database Purge enforces PRAGMA secure_delete = ON and WAL truncation to securely overwrite and erase disk files with zero forensic remnants.
 
-7. THIRD-PARTY DISCLOSURES & OPEN SOURCE VERIFICATION
-LifeMirror Desktop contains zero third-party data broker integrations, zero ad trackers, and zero network cookies. The codebase is transparent and open-source under the MIT license, allowing independent security auditing.
+7. THIRD-PARTY DISCLOSURES & PUBLIC CODE VERIFICATION
+LifeMirror Desktop contains zero third-party data broker integrations, zero ad trackers, and zero network cookies. The codebase is publicly auditable under our Source-Available License (LICENSE.md), allowing independent security and privacy auditing (with releases up to v1.5.0 remaining under their historical MIT license).
 `;
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -322,15 +322,15 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
     },
     {
       id: 'third-party',
-      title: '7. Third-Party Disclosures & Open Source Verification',
+      title: '7. Third-Party Disclosures & Public Code Verification',
       category: 'Compliance',
       icon: Globe,
-      badge: 'MIT Open Source',
+      badge: 'Source-Available',
       badgeColor: 'text-purple-600 dark:text-purple-400 border-purple-500/30 bg-purple-500/10',
       content: (
         <div className="space-y-4">
           <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs text-purple-700 dark:text-purple-300">
-            <strong>In Plain English:</strong> Zero ads, zero data brokers, and 100% open-source code that anyone can inspect.
+            <strong>In Plain English:</strong> Zero ads, zero data brokers, and publicly auditable source code that anyone can inspect.
           </div>
           <p className="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
             LifeMirror Desktop does not monetize user data, sell analytics, or partner with advertising networks.
@@ -340,7 +340,7 @@ LifeMirror Desktop contains zero third-party data broker integrations, zero ad t
               <Shield className="w-4 h-4 text-purple-600 dark:text-purple-400" /> Transparent & Auditable Codebase
             </div>
             <p className="text-[var(--text-secondary)] text-[11px] leading-relaxed">
-              Because LifeMirror Desktop is released under the open-source MIT License, developers and cybersecurity auditors can inspect the source code on <a href={APP_LINKS.github.repo} target="_blank" rel="noopener noreferrer" className="text-purple-600 dark:text-purple-300 underline hover:text-[var(--text-primary)]">GitHub (PieApps/lifemirror-desktop)</a> to verify our offline claims and zero-telemetry implementation.
+              Because LifeMirror Desktop&apos;s source code is publicly available for inspection and verification on <a href={APP_LINKS.github.repo} target="_blank" rel="noopener noreferrer" className="text-purple-600 dark:text-purple-300 underline hover:text-[var(--text-primary)]">GitHub (PieApps/lifemirror-desktop)</a> under <code className="font-mono">LICENSE.md</code> (with legacy releases &le; v1.5.0 under MIT), developers and cybersecurity auditors can independently verify our offline claims and zero-telemetry implementation.
             </p>
           </div>
           <p className="text-[var(--text-muted)] text-xs sm:text-sm leading-relaxed">

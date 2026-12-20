@@ -114,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToPrivacy, onNavigateT
         </div>
 
         <div>
-          Free &amp; Open-Source (MIT License) • Built with care by PieApps
+          Source-Available (LICENSE.md) • Built with care by PieApps
         </div>
       </div>
     </footer>

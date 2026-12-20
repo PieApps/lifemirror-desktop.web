@@ -24,13 +24,13 @@ export const DownloadSection: React.FC = () => {
       <div className="mb-16">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold mb-3">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Version 1.5.0 • Free &amp; Open-Source</span>
+          <span>Version 1.5.0 • Legacy MIT / Source-Available (v1.6+)</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--text-primary)] mt-2 mb-4">
           Download LifeMirror Desktop
         </h2>
         <p className="text-[var(--text-secondary)] max-w-2xl mx-auto text-sm sm:text-base">
-          Free, lightweight, and 100% private. Choose your operating system to get started in under a minute.
+          Lightweight, local-first, and 100% private. Choose your operating system to get started in under a minute.
         </p>
       </div>
 
@@ -291,7 +291,7 @@ export const DownloadSection: React.FC = () => {
               Opening for the First Time (Normal Safety Prompt)
             </h4>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
-              Because LifeMirror is an independent, free open-source project, Windows and Mac show a standard prompt the first time you open it. Here is the quick 10-second way to open it safely:
+              Because LifeMirror is an independent, source-available project distributed without commercial signing certificates on legacy builds, Windows and Mac show a standard prompt the first time you open it. Here is the quick 10-second way to open it safely:
             </p>
           </div>
         </div>
@@ -381,16 +381,16 @@ export const DownloadSection: React.FC = () => {
         </details>
       </div>
 
-      {/* GitHub Open Source Banner */}
+      {/* GitHub Public Source Banner */}
       <div className="max-w-4xl mx-auto mt-8 p-6 glass-card border border-[var(--border-glass)] flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
         <div className="flex items-center gap-3.5">
           <div className="p-3 rounded-xl bg-[var(--bg-glass)] border border-[var(--border-glass)] text-[var(--text-primary)] shrink-0">
             <Github className="w-6 h-6" />
           </div>
           <div>
-            <h5 className="font-bold text-sm text-[var(--text-primary)]">Free &amp; Open-Source (MIT License)</h5>
+            <h5 className="font-bold text-sm text-[var(--text-primary)]">Publicly Auditable Source Code (Source-Available)</h5>
             <p className="text-xs text-[var(--text-muted)]">
-              Inspect the source code anytime, verify our privacy promises, or download directly from GitHub.
+              Inspect the source code anytime, verify our privacy promises, or build for personal use under LICENSE.md (v1.5.0 remains MIT).
             </p>
           </div>
         </div>

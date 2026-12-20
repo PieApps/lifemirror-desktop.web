@@ -142,9 +142,9 @@ const COMPARISON_DATA: ComparisonRow[] = [
       subtext: 'Expensive ongoing fees just to access your own history.',
     },
     lifeMirror: {
-      text: '$0 Free Forever',
+      text: 'Personal Builds Free • No Subscriptions',
       status: 'good',
-      subtext: 'No accounts, no paywalls, and open-source so anyone can verify our promises.',
+      subtext: 'No accounts, no recurring cloud paywalls, and public source so anyone can verify our promises.',
     },
   },
 ];
@@ -187,7 +187,7 @@ export const ComparisonSection: React.FC = () => {
             <Check className="w-3.5 h-3.5" /> LifeMirror Desktop
           </div>
           <div className="text-sm font-semibold text-[var(--text-primary)] mb-1">100% Yours, On Your Device</div>
-          <p className="text-xs text-[var(--text-secondary)]">Encrypted on your own drive • Works offline • $0 Free Forever.</p>
+          <p className="text-xs text-[var(--text-secondary)]">Encrypted on your own drive • Works offline • Zero Cloud Subscriptions.</p>
         </div>
       </div>
 
@@ -386,7 +386,7 @@ export const ComparisonSection: React.FC = () => {
       {/* Trust Quote / Micro-CTA */}
       <div className="mt-12 text-center">
         <p className="text-xs text-[var(--text-muted)]">
-          🔒 Verified 100% Offline • Open-Source &amp; Transparent • Completely Free Forever
+          🔒 Verified 100% Offline • Source-Available &amp; Auditable • Zero Cloud Subscriptions
         </p>
       </div>
     </section>

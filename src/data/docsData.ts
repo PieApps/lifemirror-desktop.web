@@ -17,7 +17,7 @@ export const DOCS_ARTICLES: DocArticle[] = [
 LifeMirror Desktop turns your daily computer time into a calm, visual timeline with gentle distraction protection and optional private AI summaries.
 
 - **Releases & Installers**: [Download Latest Version](${APP_LINKS.github.releases})
-- **Open-Source Repository**: [PieApps/lifemirror-desktop](${APP_LINKS.github.repo})
+- **Source Repository**: [PieApps/lifemirror-desktop](${APP_LINKS.github.repo})
 
 ---
 

@@ -112,7 +112,7 @@ export const WhyLifeMirror: React.FC = () => {
             </ul>
           </div>
           <div className="mt-8 pt-4 border-t border-[var(--border-glass)] text-xs font-medium text-emerald-400">
-            Free &amp; open-source forever
+            Source-available &amp; local-first
           </div>
         </div>
       </div>

@@ -14,7 +14,7 @@ export const FaqSection: React.FC = () => {
     {
       category: 'Setup',
       question: 'Why do I see a safety warning the first time I open LifeMirror?',
-      answer: 'Because LifeMirror is a free, independent open-source app without paid corporate signing certificates, Windows and Mac display a standard first-run prompt. On Windows, click "More info" → "Run anyway". On Mac, open System Settings → Privacy & Security and click "Open Anyway". Every line of code is public on GitHub.',
+      answer: 'Because unsigned independent desktop builds without paid commercial signing certificates trigger a standard OS prompt on Windows and Mac. On Windows, click "More info" → "Run anyway". On Mac, open System Settings → Privacy & Security and click "Open Anyway". Every line of code is public on GitHub to inspect.',
     },
     {
       category: 'Setup',
@@ -68,8 +68,8 @@ export const FaqSection: React.FC = () => {
     },
     {
       category: 'Licensing',
-      question: 'Is LifeMirror Desktop really free forever?',
-      answer: 'Yes—100% free and open-source under the MIT license, with no subscriptions, ads, or locked features. If you love using it, you can optionally support the project with a coffee or GitHub sponsorship.',
+      question: 'How is LifeMirror Desktop licensed?',
+      answer: 'The full source code is publicly auditable on GitHub and free to compile for personal, educational, and evaluation use under LICENSE.md (legacy releases up to v1.5.0 remain MIT-licensed). Official pre-built bundles and commercial use are governed separately under EULA.md—with zero ads or cloud subscriptions.',
     },
     {
       category: 'Features',
