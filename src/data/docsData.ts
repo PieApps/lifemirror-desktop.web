@@ -43,14 +43,14 @@ The LifeMirror Browser Extension works in **two helpful modes**:
 
 LifeMirror works completely standalone with zero AI. Whenever you want automated summaries, pick the mode that fits your computer:
 
-- **On-Demand Private AI (Default & Recommended)**:
+- **On-Device (Ollama — Default & Recommended)**:
   - Runs 100% offline on your device via Ollama.
   - Stays asleep in the background so your laptop stays quiet and battery-friendly.
-  - Only computes when you click **Reflect with AI** or ask a question.
-- **Your Own Cloud AI Account (Optional)**:
-  - Connect Groq, OpenAI, or OpenRouter with zero extra downloads.
-  - Always shows a live preview of what will be shared first, and automatically strips out private sessions and excluded websites.
-- **Always-On Desktop Mode**:
+  - Only computes when you click **Summarize with AI** or ask a question in **Ask LifeMirror**.
+- **Cloud AI (Your Key — Optional)**:
+  - Connect Gemini, Groq, OpenAI, or OpenRouter with zero extra downloads.
+  - Always shows a **Data Sharing Review** preview of what will be shared first, and automatically strips out incognito sessions and excluded websites.
+- **Continuous Background Mode**:
   - Best for plugged-in desktop PCs with dedicated graphics. Waits 3 minutes after startup so your computer boots quickly, then updates summaries automatically.
 
 ---
@@ -64,24 +64,24 @@ LifeMirror works completely standalone with zero AI. Whenever you want automated
 
 ---
 
-## 5. Personal Knowledge Vault & Daily Notes
+## 5. Local Markdown Notes Folder
 
 - **100% Local & Obsidian-Friendly**: Saves clean Markdown notes in ~/Documents/LifeMirror Vault/ so you can open them in Obsidian, Logseq, or any text editor with one click.
 - **3-Tier Periodic Reviews**:
   - 🗓️ **Monthly Review**: Big-picture momentum linking cleanly to your Weekly reviews.
   - 📅 **Weekly Review**: Celebrates your week and links cleanly to your 7 Daily reviews.
   - ☀️ **Daily Review**: Summarizes your day and links to key focus sessions (over 2 minutes).
-- **Session Drawer**: Click any block on your timeline to write notes, summarize with AI, or archive to Trash.
+- **Session Drawer**: Click any block on your timeline to write notes, click **Summarize with AI**, or **Save to Notes**.
 
 ---
 
 ## 6. Mindful Rituals & Shortcuts
 
-- **🎹 Easy Keyboard Navigation**: Glide through your day with J / K, inspect with Space, dismiss with Escape, and toggle gentle sounds with ⌘M.
-- **🧘 Zen Mode (⌘D)**: Full-screen focus view showing only your current goal.
-- **⚡ Quick Command Bar (⌘K)**: Search and jump anywhere in seconds.
-- **🌅 Morning & Evening Check-ins**: Start with a clear intention aligned with your best focus hours, and wrap up with a gentle reflection.
-- **📸 Proof of Craft Postcards**: Export clean summary cards of your best focus days to save or share.
+- **🎹 Easy Keyboard Navigation**: Navigate your day with J / K, view details with Space, add a note with R, dismiss with Escape, and toggle sound effects with ⌘M.
+- **🧘 Focus Mode (⌘D)**: Full-screen focus view showing only your current goal and timer.
+- **⚡ Search & Commands (⌘K)**: Search sessions, notes, and actions in seconds.
+- **🌅 Daily Goal & Review**: Start with Today's Goal ("What matters today?") and wrap up with a Daily Review.
+- **📸 Shareable Summary Images**: Export clean 1200×675 PNG summary cards of your day, week, or month via **Share Image**.
 `
   },
   {
@@ -121,7 +121,7 @@ LifeMirror separates passive focus tracking from heavy LLM inference:
 
 2. **JIT On-Demand Inference**:
    - Background memory loops are paused when \`ai_processing_mode == "on_demand"\`.
-   - Forward passes only run upon explicit user request (*Reflect with AI*, chat prompt).
+   - Forward passes only run upon explicit user request (**Summarize with AI**, **Ask LifeMirror** chat prompt).
    - Ollama health checks utilize pooled HTTP clients with a strict **600ms fail-fast timeout** to guarantee immediate dormancy when Ollama is offline.
 
 3. **Atomic Sync Guard**:
@@ -190,27 +190,27 @@ LifeMirror Desktop is private by default and local-first. You have complete choi
 
 ## 1. Choosing Your Setup
 
-- **Option 1: Private (Runs on your computer - Ollama)**:
+- **Option 1: On-Device (Ollama)**:
   - 100% offline. Zero data ever leaves your computer.
   - Requires ~2.0 GB–4.0 GB disk space; best on 16GB+ RAM.
-  - Direct 1-click in-app model downloader (\`llama3.2\`) on dashboard.
-- **Option 2: Faster (Online Service - Bring Your Own Key)**:
+  - Download models (\`llama3.2\`) directly in-app when prompted.
+- **Option 2: Cloud AI (Your Key)**:
   - 0 MB download size; runs instantly on any laptop.
-  - Presets for Groq (high-speed free tier), OpenAI (gpt-4o-mini), and OpenRouter.
-  - Gated behind the **Privacy & Data Impact Review** with interactive live payload preview.
-- **Option 3: Track without AI (Skip for now)**:
+  - Presets for Gemini, Groq (high-speed free tier), OpenAI (gpt-4o-mini), and OpenRouter (Multiple Models).
+  - Gated behind the **Data Sharing Review** with a live **Preview of Data Sent**.
+- **Option 3: AI Off (Tracking Only)**:
   - Use LifeMirror purely as an offline activity tracker and focus timer.
 
 ---
 
 ## 2. Choosing Your AI Processing Mode
 
-In **Settings → AI Settings**, select your preferred mode:
+In **Settings → AI**, select your preferred mode:
 
 - **On-Demand (Default & Recommended)**:
   - Zero fan noise and all-day battery life.
   - Background memory sync and idle reflection forward passes are paused.
-  - AI runs strictly when you click **Reflect with AI** or submit chat queries.
+  - AI runs strictly when you click **Summarize with AI** or submit chat queries.
 - **Continuous Background**:
   - Runs periodic 60s memory syncs and 10min idle reflections.
   - Automatically activates a **3-minute boot grace period** after OS startup.
@@ -256,7 +256,7 @@ Inspired by Andrej Karpathy's LLM Wiki architecture and Steve Krug's *Don't Make
 - **Vault Location**: Stored directly in \`~/Documents/LifeMirror Vault/\` (on Windows: \`C:\\Users\\<User>\\Documents\\LifeMirror Vault\\\`).
 - **Standard Markdown**: 100% interoperable with Obsidian, Logseq, Foam, VS Code, or any text editor.
 - **Bidirectional Links**: Uses standard \`[[wikilinks]]\` and aliased links (\`[[projects/lifemirror|LifeMirror]]\`).
-- **1-Click External Editing**: Click **"Open in Obsidian"** in the top navigation bar to launch the vault or active note in your default editor.
+- **1-Click External Editing**: Click the external-open button in the **Notes** toolbar to launch the active note in Obsidian or your default editor.
 
 ---
 
@@ -294,16 +294,17 @@ To prevent cognitive fatigue and information overload:
 ## 4. Executive Dashboards & Breadcrumbs
 
 - **Executive KPI Strip**: Standardized high-contrast tiles (Active Time, Top Project, Review Horizon, Coverage) render at the top of every periodic note.
-- **Interactive Breadcrumbs**: Clickable navigation (\`> [[index|🏠 Hub]] > [[weekly|Week 47]] > **Day Review**\`) enables instant 1-click drill-up.
+- **Interactive Breadcrumbs**: Clickable navigation (\`> [[index|🏠 Notes Index]] > [[weekly|Week 47]] > **Day Review**\`) enables instant 1-click drill-up.
 - **Native Tables**: Parses markdown tables into modern HTML tables with formatted headers and hover effects.
 
 ---
 
 ## 5. Timeline Integration & Resizable Sidepanels
 
-- **1-Click Period Note**: In the timeline header, click **"Day Note"**, **"Week Note"**, or **"Month Note"** to compile and view the period's note instantly.
-- **Session Drawer**: Click any timeline block to open the slide-out drawer, compile session notes, run 1-click AI enrichment, edit inline, or move notes to \`.trash/\`.
-- **Draggable Resizer Bars**: Drag splitter bars (\`cursor-col-resize\`) to customize sidebar widths across the Knowledge Vault explorer (220px–600px), main AI sidepanel (320px–750px), and session drawer (360px–850px). Settings are persisted across sessions.
+- **1-Click Review**: In the timeline header, click **Review** (or **Weekly Review** / **Monthly Review**) to compile and view the period's summary instantly.
+- **Session Drawer**: Click any timeline block to open the slide-out drawer, compile session notes, run **Summarize with AI**, edit inline, or **Save to Notes**.
+- **Summary Report**: Click **Summary Report** in the Notes sidebar to combine your reviews, projects, and sessions into one Markdown report.
+- **Draggable Resizer Bars**: Drag splitter bars (\`cursor-col-resize\`) to customize sidebar widths across the Notes explorer (220px–600px), main AI sidepanel (320px–750px), and session drawer (360px–850px). Settings are persisted across sessions.
 `
   }
 ];
