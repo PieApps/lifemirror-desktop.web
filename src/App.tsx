@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { DemoVideoSection } from './components/DemoVideoSection';
 import { ComparisonSection } from './components/ComparisonSection';
 import { WhyLifeMirror } from './components/WhyLifeMirror';
 import { ScreenshotGallery } from './components/ScreenshotGallery';
@@ -109,6 +110,7 @@ export const App: React.FC = () => {
         ) : (
           <>
             <HeroSection />
+            <DemoVideoSection />
             <WhyLifeMirror />
             <ComparisonSection />
             <SCurveDemo />

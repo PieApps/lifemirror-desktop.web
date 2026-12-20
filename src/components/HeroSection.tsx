@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Download, Sparkles, Shield, Cpu, Lock, ArrowDown, Globe, Smartphone, Github } from 'lucide-react';
+import { Download, Sparkles, Shield, Cpu, Lock, Play, Globe, Smartphone, Github } from 'lucide-react';
 import { APP_LINKS } from '../constants/links';
 
 export const HeroSection: React.FC = () => {
@@ -65,8 +65,16 @@ export const HeroSection: React.FC = () => {
         </a>
 
         <a
+          href="#demo-video"
+          className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[var(--bg-glass)] border border-[var(--border-glass)] text-[var(--text-primary)] font-medium text-base hover:bg-[var(--bg-card-hover)] hover:border-violet-500/30 transition-all flex items-center justify-center gap-2"
+        >
+          <Play className="w-4 h-4 text-violet-400" />
+          <span>Watch Demo (1:25)</span>
+        </a>
+
+        <a
           href="#timeline-demo"
-          className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[var(--bg-glass)] border border-[var(--border-glass)] text-[var(--text-primary)] font-medium text-base hover:bg-[var(--bg-card-hover)] hover:border-violet-500/30 transition-all flex items-center justify-center gap-2"
+          className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[var(--bg-glass)] border border-[var(--border-glass)] text-[var(--text-primary)] font-medium text-base hover:bg-[var(--bg-card-hover)] hover:border-violet-500/30 transition-all flex items-center justify-center gap-2"
         >
           <Sparkles className="w-5 h-5 text-cyan-400" />
           <span>Try Interactive Timeline</span>

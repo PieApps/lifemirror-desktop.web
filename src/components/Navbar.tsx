@@ -30,6 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, onNavigate
   };
 
   const navLinks = [
+    { id: 'demo-video', label: 'Watch Demo' },
     { id: 'why-lifemirror', label: 'Why LifeMirror' },
     { id: 'timeline-demo', label: 'How It Works' },
     { id: 'features', label: 'Features' },
