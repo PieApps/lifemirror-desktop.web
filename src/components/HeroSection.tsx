@@ -36,7 +36,7 @@ export const HeroSection: React.FC = () => {
       {/* Pill Badge */}
       <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-300 text-xs font-medium mb-8 backdrop-blur-md">
         <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-        <span className="font-semibold text-violet-400">Version 1.5</span>
+        <span className="font-semibold text-violet-400">Version 1.6</span>
         <span className="text-[var(--text-muted)]">•</span>
         <span>100% Private on Your Device • Source-Available</span>
       </div>
