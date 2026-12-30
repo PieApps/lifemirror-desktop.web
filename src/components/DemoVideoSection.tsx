@@ -90,7 +90,7 @@ export const DemoVideoSection: React.FC = () => {
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
             <span className="ml-2 font-medium text-[var(--text-primary)]">
-              LifeMirror Desktop v1.6.0 + Chrome Companion
+              LifeMirror Desktop v1.6.1 + Chrome Companion
             </span>
           </div>
           <span className="inline-flex items-center gap-1 font-mono text-[11px]">
